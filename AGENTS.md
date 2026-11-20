@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application rules
+- Keep offer amounts, recipe count and bonus eligibility in the shared offer module with concrete tests, so plan details stay consistent.
+- Keep this requested eight-section sales experience on the index route; purchase links remain unset until supplied instead of simulating payment.
+- Define the editorial visual system in the global stylesheet and use the purchase Button variant for sales actions, so presentation remains consistent.

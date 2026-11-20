@@ -1,0 +1,10 @@
+export const offer = {
+  currency: "BRL",
+  recipeCount: 30,
+  basic: { price: 10, anchor: 47, bonusCount: 0 },
+  complete: { price: 29.9, bonusCount: 6 },
+  checkout: { basic: "", complete: "" },
+} as const;
+
+export const formatPrice = (value: number) =>
+  `R$${value.toFixed(2).replace(".", ",")}`;
