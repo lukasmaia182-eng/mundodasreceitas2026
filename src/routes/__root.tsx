@@ -81,17 +81,26 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Cena en Modo Supervivencia" },
-      { name: "description", content: "Recetas caseras para cenas más fáciles y noches más tranquilas." },
-      { property: "og:title", content: "Cena en Modo Supervivencia" },
-      { property: "og:description", content: "Recetas caseras para cenas más fáciles y noches más tranquilas." },
+      { title: "Jantar no Modo Sobrevivência" },
+      {
+        name: "description",
+        content: "Receitas caseiras para jantares mais fáceis e noites mais tranquilas.",
+      },
+      { property: "og:title", content: "Jantar no Modo Sobrevivência" },
+      {
+        property: "og:description",
+        content: "Receitas caseiras para jantares mais fáceis e noites mais tranquilas.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap",
+      },
       {
         rel: "stylesheet",
         href: appCss,
@@ -107,7 +116,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="es">
+    <html lang="pt-BR">
       <head>
         <HeadContent />
       </head>
