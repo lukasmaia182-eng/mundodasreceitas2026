@@ -343,14 +343,6 @@ function Pv1() {
 
   return (
     <div className="theme-gelateria">
-      <header className="site-header container">
-        <Brand />
-        <span className="header-note">
-          <BookOpen size={15} /> Guia digital · Acesso a partir de{" "}
-          {formatPrice(picolesOffer.basic.price)}
-        </span>
-      </header>
-
       <main>
         <section className="hero container">
           <p className="eyebrow">

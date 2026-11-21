@@ -131,6 +131,71 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const selector = [
+      "#lovable-badge",
+      '[id*="lovable" i]',
+      '[class*="lovable" i]',
+      "[data-lovable-badge]",
+      '[data-testid="lovable-badge"]',
+      '[aria-label*="lovable" i]',
+      '[title*="lovable" i]',
+      "lovable-badge",
+      'a[href*="lovable.dev"]',
+      'a[href*="lovable.app"]',
+      'a[href*="gptengineer.app"]',
+      'iframe[src*="lovable" i]',
+      "tanstack-devtools",
+      "#tanstack-devtools",
+      "[data-tanstack-devtools]",
+      ".tsqd-parent-container",
+      ".tsqd-open-btn-container",
+    ].join(", ");
+
+    const protectedTags = new Set(["HTML", "HEAD", "BODY", "SCRIPT", "STYLE", "LINK", "META"]);
+
+    const removeBadges = () => {
+      document.querySelectorAll(selector).forEach((el) => {
+        if (!protectedTags.has(el.tagName)) {
+          el.remove();
+        }
+      });
+
+      document.querySelectorAll("*").forEach((el) => {
+        if (protectedTags.has(el.tagName)) return;
+        const shadowHtml = el.shadowRoot?.innerHTML ?? "";
+        if (
+          shadowHtml &&
+          /lovable|gptengineer|edit with lovable|built with lovable/i.test(shadowHtml)
+        ) {
+          el.remove();
+        }
+      });
+
+      document
+        .querySelectorAll("body > a, body > div, body > aside, body > button, html > div, html > a")
+        .forEach((el) => {
+          const text = el.textContent?.trim() ?? "";
+          if (/^(edit|built|made)\s+with\s+lovable$/i.test(text) || /^lovable$/i.test(text)) {
+            el.remove();
+          }
+        });
+    };
+
+    removeBadges();
+    const observer = new MutationObserver(removeBadges);
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+    const interval = window.setInterval(removeBadges, 400);
+    const stopTimer = window.setTimeout(() => window.clearInterval(interval), 12000);
+
+    return () => {
+      observer.disconnect();
+      window.clearInterval(interval);
+      window.clearTimeout(stopTimer);
+    };
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
