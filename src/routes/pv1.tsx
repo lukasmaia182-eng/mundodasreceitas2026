@@ -29,7 +29,6 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { picolesOffer, formatPrice } from "@/lib/offer";
-import heroCollage from "@/assets/images/picole_hero_collage_1795271420838.jpg";
 import flavor01Photo from "@/assets/images/picole_01_ninho_avela_1795271421645.jpg";
 import flavor02Photo from "@/assets/images/picole_02_morango_trufado_1795271421501.jpg";
 import flavor03Photo from "@/assets/images/picole_03_chocolate_crocante_1795271421660.jpg";
@@ -44,10 +43,10 @@ import sheet05Coco from "@/assets/images/picole_ficha_05_coco_1795271810059.jpg"
 import sheet06DoceLeite from "@/assets/images/picole_ficha_06_doce_leite_1795271808923.jpg";
 import sheetOrganizacao from "@/assets/images/picole_ficha_04_producao_v2_1795271615618.jpg";
 import womanPrep from "@/assets/images/picole_mulher_preparo_1795271422337.jpg";
-import mainGuideMockup from "@/assets/images/picole_guia_principal_v2_1795271615730.jpg";
-import kitCompletoMockup from "@/assets/images/picole_kit_completo_mockup_1795271519964.jpg";
-import phoneRecipeImg from "@/assets/images/picole_celular_receita_1795271519502.jpg";
-import freezerImg from "@/assets/images/picole_freezer_cheio_v2_1795271616014.jpg";
+import mainGuideMockup from "@/assets/images/picole_plano_deliverable_main_1795278251528.jpg";
+import step01Img from "@/assets/images/picole_plano_passo_01_1795278251437.jpg";
+import step02Img from "@/assets/images/picole_plano_passo_02_1795278249309.jpg";
+import step03Img from "@/assets/images/picole_plano_passo_03_1795278258288.jpg";
 import bonus02Img from "@/assets/images/picole_diff_bonus_02_pistache_1795273551837.jpg";
 import bonus03Img from "@/assets/images/picole_diff_bonus_03_cacau_1795273551655.jpg";
 import bonus04Img from "@/assets/images/picole_diff_bonus_04_coral_1795273551706.jpg";
@@ -323,7 +322,6 @@ function Brand() {
 function Pv1() {
   const plansRef = useRef<HTMLElement>(null);
   const [sticky, setSticky] = useState(false);
-  const [selected, setSelected] = useState<"basic" | "complete" | null>(null);
 
   useEffect(() => {
     const update = () =>
@@ -342,15 +340,6 @@ function Pv1() {
         ? "instant"
         : "smooth",
     });
-
-  const purchase = (plan: "basic" | "complete") => {
-    const url = picolesOffer.checkout[plan];
-    if (url) {
-      window.location.assign(url);
-      return;
-    }
-    setSelected(plan);
-  };
 
   return (
     <div className="theme-gelateria">
@@ -373,10 +362,9 @@ function Pv1() {
           </h1>
           <div className="hero-image">
             <img
-              src={heroCollage}
-              alt="Colagem ilustrativa de seis sabores de picolés gourmet recheados com uma artesã confeiteira sorrindo ao centro"
+              src="/assets/aistudio/Mockup_de_Ebook_de_Picol_s_Gourmet_73939540.png"
+              alt="Mockup do guia digital + de 100 Receitas de Picolés Gourmet Recheados exibido em tablet, celular e fichas visuais de sabores"
               fetchPriority="high"
-              referrerPolicy="no-referrer"
             />
             <span className="image-tag">
               <Heart size={14} /> Recheios cremosos. Sabores irresistíveis. Uma nova oportunidade
@@ -606,7 +594,7 @@ function Pv1() {
               <div className="deliverable-main-media">
                 <img
                   src={mainGuideMockup}
-                  alt="Mockup ilustrativo do guia principal + de 100 Receitas de Picolés Gourmet Recheados com fichas e visualização no celular"
+                  alt="Mockup em bordô e dourado do guia principal + de 100 Receitas de Picolés Gourmet Recheados com tablet, celular, fichas e picolés"
                   loading="lazy"
                   referrerPolicy="no-referrer"
                 />
@@ -714,8 +702,8 @@ function Pv1() {
             <div className="practice-grid">
               <figure>
                 <img
-                  src={phoneRecipeImg}
-                  alt="Celular exibindo receita de picolé Ninho com creme de avelã ao lado de fôrma de silicone"
+                  src={step01Img}
+                  alt="Celular e fichas visuais em bordô e dourado exibindo a tela Escolha seu sabor com opções de picolés gourmet recheados"
                   loading="lazy"
                   referrerPolicy="no-referrer"
                 />
@@ -732,8 +720,9 @@ function Pv1() {
               </figure>
               <figure>
                 <img
-                  src={mainGuideMockup}
-                  alt="Guia + de 100 Receitas de Picolés Gourmet aberto sobre bancada com ingredientes e fichas impressas"
+                  className="practice-step-02-crop"
+                  src={step02Img}
+                  alt="Tablet exibindo modo de preparo passo a passo ao lado de fôrma de silicone, saco de confeitar com recheio, chocolate derretido e picolés crocantes"
                   loading="lazy"
                   referrerPolicy="no-referrer"
                 />
@@ -750,8 +739,8 @@ function Pv1() {
               </figure>
               <figure>
                 <img
-                  src={freezerImg}
-                  alt="Gaveta de freezer organizada com picolés gourmet recheados e embalados com etiquetas em português"
+                  src={step03Img}
+                  alt="Picolés gourmet recheados embalados em saquinhos transparentes com selo bordô e dourado ao lado de picolés finalizados sobre gelo"
                   loading="lazy"
                   referrerPolicy="no-referrer"
                 />
@@ -830,11 +819,10 @@ function Pv1() {
                   gourmet recheados para começar agora.
                 </p>
                 <img
-                  className="plan-image"
-                  src={mainGuideMockup}
-                  alt="Mockup do Plano 01 Guia Básico com + de 100 Receitas de Picolés Gourmet Recheados"
+                  className="plan-image plan-image-portrait"
+                  src="/assets/aistudio/Guia_B_sico_de_Picol_s_Gourmet__1__edceabd2.png"
+                  alt="Mockup do Plano 01 Guia Básico com + de 100 Receitas de Picolés Gourmet Recheados e 4 fichas de receitas"
                   loading="lazy"
-                  referrerPolicy="no-referrer"
                 />
                 <ul className="includes">
                   {basicPlanItems.map((t) => (
@@ -852,17 +840,12 @@ function Pv1() {
                   <p className="anchor">Acesso ao guia digital principal</p>
                   <p className="price">{formatPrice(picolesOffer.basic.price)}</p>
                   <p className="price-sub">Pagamento único · Reais brasileiros (BRL)</p>
-                  <Button variant="purchase" size="purchase" onClick={() => purchase("basic")}>
-                    QUERO O PLANO BÁSICO
-                    <ArrowRight />
+                  <Button variant="purchase" size="purchase" asChild>
+                    <a href={picolesOffer.checkout.basic}>
+                      QUERO O PLANO BÁSICO
+                      <ArrowRight />
+                    </a>
                   </Button>
-                  {selected === "basic" && (
-                    <p role="status" className="checkout-status">
-                      Você selecionou o Plano 01 — Guia Básico por{" "}
-                      {formatPrice(picolesOffer.basic.price)}. O link de pagamento ainda não está
-                      habilitado. Nenhuma cobrança foi realizada.
-                    </p>
-                  )}
                 </div>
               </article>
 
@@ -876,11 +859,10 @@ function Pv1() {
                   precificação, embalagens e clientes.
                 </p>
                 <img
-                  className="plan-image"
-                  src={kitCompletoMockup}
-                  alt="Mockup do Plano 02 Kit Completo com o guia principal, cadernos dos 6 bônus, prancheta de custos e telas digitais"
+                  className="plan-image plan-image-portrait"
+                  src="/assets/aistudio/Kit_Completo_de_Picol_s_Gourmet_Recheados__1__28566ab3.png"
+                  alt="Mockup do Plano 02 Kit Completo com o guia de 100 receitas, os 6 bônus especiais, ficha de custos, checklists e 6 sabores de picolés"
                   loading="lazy"
-                  referrerPolicy="no-referrer"
                 />
                 <ul className="includes">
                   <li>
@@ -916,17 +898,12 @@ function Pv1() {
                   </p>
                   <p className="price">{formatPrice(picolesOffer.complete.price)}</p>
                   <p className="price-sub">Pagamento único · Reais brasileiros (BRL)</p>
-                  <Button variant="purchase" size="purchase" onClick={() => purchase("complete")}>
-                    QUERO O KIT COMPLETO
-                    <ArrowRight />
+                  <Button variant="purchase" size="purchase" asChild>
+                    <a href={picolesOffer.checkout.complete}>
+                      QUERO O KIT COMPLETO
+                      <ArrowRight />
+                    </a>
                   </Button>
-                  {selected === "complete" && (
-                    <p role="status" className="checkout-status">
-                      Você selecionou o Plano 02 — Kit Completo por{" "}
-                      {formatPrice(picolesOffer.complete.price)}. O link de pagamento ainda não está
-                      habilitado. Nenhuma cobrança foi realizada.
-                    </p>
-                  )}
                 </div>
               </article>
             </div>

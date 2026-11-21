@@ -31,4 +31,10 @@ describe("PV1 Picoles Gourmet offer", () => {
     expect(picolesOffer.basic.bonusCount).toBe(0);
     expect(picolesOffer.complete.bonusCount).toBe(6);
   });
+  it("points basic and complete plans to the confirmed checkout URLs", () => {
+    expect(picolesOffer.checkout.basic).toBe("https://app.zuptos.com.br/checkout/32a5e18b1b1fa1be");
+    expect(picolesOffer.checkout.complete).toBe(
+      "https://app.zuptos.com.br/checkout/3b9cfd8e67fd8249",
+    );
+  });
 });

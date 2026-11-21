@@ -72,15 +72,55 @@ body:has(.theme-gelateria) {
 .theme-gelateria .pause-band {
   background: linear-gradient(135deg, oklch(0.45 0.105 172) 0%, oklch(0.39 0.095 176) 100%);
 }
+.theme-gelateria .hero-image > img,
+.theme-gelateria .plan-image-portrait {
+  aspect-ratio: auto;
+  height: auto;
+}
 .theme-gelateria .deliverable-mockup,
-.theme-gelateria .deliverables-extras-media img {
+.theme-gelateria .deliverables-extras-media img,
+.theme-gelateria .deliverable-main-media img {
   aspect-ratio: 1 / 1;
   height: auto;
 }
+.theme-gelateria .practice-step-02-crop {
+  aspect-ratio: 4 / 4.5 !important;
+  object-position: center bottom;
+}
 @media (min-width: 641px) {
+  .theme-gelateria .deliverable-main-card {
+    grid-template-columns: 380px 1fr;
+  }
   .theme-gelateria .deliverables-extras-card {
     grid-template-columns: 360px 1fr;
   }
+}
+@keyframes gelateria-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow:
+      0 5px 0 oklch(0.36 0.14 148),
+      0 0 0 0 oklch(0.55 0.18 148 / 0.45);
+  }
+  50% {
+    transform: scale(1.022);
+    box-shadow:
+      0 5px 0 oklch(0.36 0.14 148),
+      0 0 0 12px oklch(0.55 0.18 148 / 0);
+  }
+}
+.theme-gelateria .purchase-button {
+  background: oklch(0.55 0.18 148);
+  color: oklch(0.995 0.005 148);
+  text-decoration: none;
+  box-shadow: 0 5px 0 oklch(0.36 0.14 148);
+  animation: gelateria-pulse 2s ease-in-out infinite;
+}
+.theme-gelateria .purchase-button:hover {
+  background: oklch(0.49 0.18 148);
+  animation-play-state: paused;
+  transform: translateY(-1px);
 }
 * {
   border-color: var(--border);
@@ -1243,7 +1283,8 @@ footer p {
   html {
     scroll-behavior: auto;
   }
-  .recipe-track {
+  .recipe-track,
+  .theme-gelateria .purchase-button {
     animation: none;
   }
   .carousel-window {
