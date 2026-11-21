@@ -6,5 +6,12 @@ export const offer = {
   checkout: { basic: "", complete: "" },
 } as const;
 
-export const formatPrice = (value: number) =>
-  `R$${value.toFixed(2).replace(".", ",")}`;
+export const picolesOffer = {
+  currency: "BRL",
+  recipeCount: 100,
+  basic: { price: 19.9, bonusCount: 0 },
+  complete: { price: 29.9, bonusCount: 6 },
+  checkout: { basic: "", complete: "" },
+} as const;
+
+export const formatPrice = (value: number) => `R$${value.toFixed(2).replace(".", ",")}`;

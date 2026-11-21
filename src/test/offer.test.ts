@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { offer } from "@/lib/offer";
+import { offer, picolesOffer } from "@/lib/offer";
 
 describe("Confirmed offer", () => {
   it("prices the basic plan at 10 Brazilian reais", () => {
@@ -17,5 +17,18 @@ describe("Confirmed offer", () => {
   });
   it("includes all six bonuses in the complete plan", () => {
     expect(offer.complete.bonusCount).toBe(6);
+  });
+});
+
+describe("PV1 Picoles Gourmet offer", () => {
+  it("prices the basic plan at 19.90 and complete plan at 29.90 BRL", () => {
+    expect(picolesOffer.currency).toBe("BRL");
+    expect(picolesOffer.basic.price).toBe(19.9);
+    expect(picolesOffer.complete.price).toBe(29.9);
+  });
+  it("includes over 100 recipes and 6 bonuses only in the complete plan", () => {
+    expect(picolesOffer.recipeCount).toBe(100);
+    expect(picolesOffer.basic.bonusCount).toBe(0);
+    expect(picolesOffer.complete.bonusCount).toBe(6);
   });
 });
