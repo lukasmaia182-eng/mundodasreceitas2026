@@ -2,16 +2,22 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
+  BookmarkCheck,
   BookOpen,
+  Calendar,
   Check,
   ChefHat,
   Clock3,
+  Gift,
   Heart,
   Leaf,
+  ListChecks,
+  Repeat,
   ShieldCheck,
+  ShoppingBasket,
   Smartphone,
+  Sparkles,
   UtensilsCrossed,
-  Wallet,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -25,9 +31,29 @@ import heroCollage from "@/assets/images/hero_jantar_collage_1795210243799.jpg";
 import ebook from "@/assets/images/ebook_kit_ptbr_1795208222278.jpg";
 import phone from "@/assets/images/recipe_phone_ptbr_v2_1795208235742.jpg";
 import dinner1 from "@/assets/dinner-1.webp";
-import dinner2 from "@/assets/dinner-2.webp";
-import dinner3 from "@/assets/dinner-3.webp";
-import dinner4 from "@/assets/dinner-4.webp";
+import recipePasta from "@/assets/images/recipe_full_pasta_1795210680831.jpg";
+import recipeChickenRice from "@/assets/images/recipe_full_chicken_rice_1795210681816.jpg";
+import recipeKidsPlate from "@/assets/images/recipe_full_kids_plate_1795210682312.jpg";
+import recipeKidsPancake from "@/assets/images/recipe_full_kids_pancake_1795210683141.jpg";
+import recipeDessertMousse from "@/assets/images/recipe_full_mousse_v2_1795210697139.jpg";
+import recipeDessertPave from "@/assets/images/recipe_full_pave_v2_1795210698102.jpg";
+import socialProofImg from "@/assets/images/prova_social_jantar_1795210928302.jpg";
+import womanCooking from "@/assets/images/mulher_cozinhando_casa_1795222558873.jpg";
+import materialKidsInfographic from "@/assets/images/ficha_infantil_frango_infografico_1795225245635.jpg";
+import materialDessertInfographic from "@/assets/images/ficha_sobremesa_mousse_infografico_1795225246855.jpg";
+import materialPlannerInfographic from "@/assets/images/ficha_organizador_cardapio_infografico_v2_1795225267510.jpg";
+import recipeChickenRiceInfographic from "@/assets/images/ficha_arroz_frango_infografico_1795225713642.jpg";
+import recipeKidsPancakeInfographic from "@/assets/images/ficha_panqueca_queijo_infografico_1795225712898.jpg";
+import recipeDessertPaveInfographic from "@/assets/images/ficha_pave_morango_infografico_1795225713485.jpg";
+import bonus01Img from "@/assets/images/tangible_bonus_01_plano30_v2_1795225938675.jpg";
+import bonus02Img from "@/assets/images/tangible_bonus_02_criancas_1795225912426.jpg";
+import bonus03Img from "@/assets/images/tangible_bonus_03_sobremesas_v2_1795226006947.jpg";
+import bonus04Img from "@/assets/images/tangible_bonus_04_emergencia_v2_1795225938896.jpg";
+import bonus05Img from "@/assets/images/tangible_bonus_05_lista_compras_1795225912207.jpg";
+import bonus06Img from "@/assets/images/tangible_bonus_06_congelamento_1795225911764.jpg";
+import extrasImg from "@/assets/images/tangible_extras_kit_completo_v2_1795225940441.jpg";
+import planoBasicoImg from "@/assets/images/mockup_plano_basico_v2_1795226171244.jpg";
+import kitCompletoImg from "@/assets/images/mockup_kit_completo_v2_1795226173362.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -53,44 +79,137 @@ export const Route = createFileRoute("/")({
 
 const recipes = [
   {
-    image: dinner1,
+    image: recipePasta,
+    deliverable: "/assets/aistudio/Infogr_fico_de_Macarr_o_Cremoso_de_Uma_Panela_1629e03d.png",
     title: "Macarrão cremoso de uma panela só",
-    detail: "Menos louça, mais praticidade",
+    detail: "Jantar prático · Foto do prato + ficha visual do guia",
   },
   {
-    image: dinner2,
-    title: "Omelete recheada",
-    detail: "Ingredientes que você já conhece",
+    image: recipeKidsPlate,
+    deliverable: materialKidsInfographic,
+    title: "Crocante de frango com purê e legumes",
+    detail: "Para crianças · Foto do prato + ficha visual do guia",
   },
   {
-    image: dinner3,
-    title: "Arroz com ovos e legumes",
-    detail: "Dê uma nova cara ao que você já tem",
+    image: recipeDessertMousse,
+    deliverable: materialDessertInfographic,
+    title: "Mousse rápida de chocolate",
+    detail: "Sobremesa fácil · Foto do prato + ficha visual do guia",
   },
   {
-    image: dinner4,
-    title: "Cuscuz de milho com frango",
-    detail: "Uma ideia para compartilhar em família",
+    image: recipeChickenRice,
+    deliverable: recipeChickenRiceInfographic,
+    title: "Arroz com frango cremoso",
+    detail: "Jantar de casa · Foto do prato + ficha visual do guia",
+  },
+  {
+    image: recipeKidsPancake,
+    deliverable: recipeKidsPancakeInfographic,
+    title: "Panqueca recheada com queijo",
+    detail: "Para crianças · Foto do prato + ficha visual do guia",
+  },
+  {
+    image: recipeDessertPave,
+    deliverable: recipeDessertPaveInfographic,
+    title: "Pavê cremoso de morango no potinho",
+    detail: "Sobremesa rápida · Foto do prato + ficha visual do guia",
   },
 ];
 
+const materialPreviews = [
+  {
+    image: "/assets/aistudio/Infogr_fico_de_Macarr_o_Cremoso_de_Uma_Panela_1629e03d.png",
+    title: "Ficha visual: Macarrão cremoso de uma panela",
+    detail: "Receita 001 de 030 · Separar, preparar e servir",
+  },
+  {
+    image: materialKidsInfographic,
+    title: "Prato infantil: Franguinho crocante com purê",
+    detail: "Receita visual para agradar as crianças",
+  },
+  {
+    image: materialDessertInfographic,
+    title: "Sobremesa rápida: Mousse cremosa de chocolate",
+    detail: "Doce prático em cerca de 10 minutos",
+  },
+  {
+    image: materialPlannerInfographic,
+    title: "Organizador: Cardápio semanal e lista prática",
+    detail: "Planejamento da semana + lista de compras",
+  },
+];
+
+const targetDesires = [
+  "Parar de travar às 19h sem saber o que preparar para o jantar",
+  "Cozinhar refeições caseiras em aproximadamente 15 a 30 minutos",
+  "Agradar as crianças com pratos gostosos e sem brigas à mesa",
+  "Ter opções de sobremesas rápidas e fáceis com ingredientes simples",
+  "Aproveitar melhor os alimentos que você já tem na geladeira",
+  "Sujar menos louça e ter mais tempo para descansar com a família",
+];
+
 const basics = [
-  `${offer.recipeCount} receitas práticas e econômicas`,
-  "Ingredientes e quantidades especificadas",
+  `${offer.recipeCount} receitas práticas (jantares, pratos para crianças e sobremesas fáceis)`,
+  "Ingredientes do dia a dia e quantidades exatas",
   "Modo de preparo passo a passo",
-  "Tempos estimados e porções",
-  "Substituições e aproveitamento de alimentos",
+  "Tempos estimados e rendimento em porções",
+  "Substituições inteligentes e aproveitamento",
   "Dicas de organização e conservação",
   "Guia digital para celular ou computador",
 ];
 
 const bonuses = [
   "Plano de 30 dias de jantares resolvidos",
-  "10 receitas extras de emergência",
-  "30 combinações para variar o cardápio",
+  "Seleção especial de pratos que as crianças adoram",
+  "Sobremesas caseiras rápidas em até 15 minutos",
+  "10 receitas extras de emergência para dias corridos",
   "Lista de compras econômica semanal",
-  "Guia de substituições inteligentes",
-  "Organização, congelamento e conservação",
+  "Guia de substituições, congelamento e conservação",
+];
+
+const bonusCards = [
+  {
+    icon: Calendar,
+    image: bonus01Img,
+    badge: "BÔNUS 01",
+    title: "Plano de 30 dias de jantares resolvidos",
+    text: "Sugestões organizadas dia a dia para você abrir o guia e já saber o que fazer sem pensar do zero.",
+  },
+  {
+    icon: Heart,
+    image: bonus02Img,
+    badge: "BÔNUS 02",
+    title: "Seleção de pratos que as crianças adoram",
+    text: "Receitas testadas para o paladar infantil, fáceis de mastigar, coloridas e práticas para a rotina.",
+  },
+  {
+    icon: Sparkles,
+    image: bonus03Img,
+    badge: "BÔNUS 03",
+    title: "Sobremesas rápidas em até 15 minutos",
+    text: "Doces caseiros simples com poucos ingredientes para fechar a noite sem trabalho na cozinha.",
+  },
+  {
+    icon: Clock3,
+    image: bonus04Img,
+    badge: "BÔNUS 04",
+    title: "10 receitas extras de emergência",
+    text: "Opções express para aqueles dias em que você chega tarde e precisa colocar comida na mesa rápido.",
+  },
+  {
+    icon: ShoppingBasket,
+    image: bonus05Img,
+    badge: "BÔNUS 05",
+    title: "Lista de compras econômica semanal",
+    text: "Modelo prático separado por categorias para ir ao mercado comprando só o que realmente vai usar.",
+  },
+  {
+    icon: BookmarkCheck,
+    image: bonus06Img,
+    badge: "BÔNUS 06",
+    title: "Guia de substituições e congelamento",
+    text: "Como trocar ingredientes pelo que tem em casa, armazenar porções e conservar sem desperdício.",
+  },
 ];
 
 const faqs = [
@@ -104,15 +223,15 @@ const faqs = [
   ],
   [
     "Os ingredientes são caros ou difíceis de encontrar?",
-    "A proposta usa alimentos do dia a dia, como arroz, frango, ovos e legumes. Inclui substituições para adaptar as receitas ao que você tiver em casa, sem prometer uma economia específica.",
+    "A proposta usa alimentos do dia a dia, como arroz, frango, ovos, legumes e itens simples para sobremesas. Inclui substituições para adaptar as receitas ao que você tiver em casa, sem prometer uma economia específica.",
   ],
   [
-    "Posso adaptar as receitas para os meus filhos?",
-    "Sim. Você pode ajustar ingredientes e combinações de acordo com as preferências e necessidades da sua família. Nem todas as receitas vão agradar a todas as crianças. Se houver alergias ou restrições, confira sempre os ingredientes.",
+    "Tem opções para crianças e sobremesas?",
+    "Sim! O guia traz pratos pensados para agradar ao paladar das crianças e sobremesas fáceis para fechar a noite, além de dicas para adaptar ingredientes. Nem todas as receitas vão agradar a todas as crianças; se houver alergias ou restrições, confira sempre os ingredientes.",
   ],
   [
     "Qual é a diferença entre o básico e o completo?",
-    `O básico, por ${formatPrice(offer.basic.price)}, inclui o e-book com ${offer.recipeCount} receitas e suas orientações. O completo, por ${formatPrice(offer.complete.price)}, adiciona os seis bônus, um cardápio semanal imprimível, uma lista de organização e fichas para suas receitas favoritas. Os bônus não estão incluídos no plano básico.`,
+    `O básico, por ${formatPrice(offer.basic.price)}, inclui o e-book com ${offer.recipeCount} receitas e suas orientações. O completo, por ${formatPrice(offer.complete.price)}, adiciona os seis bônus (incluindo os extras de pratos infantis e sobremesas rápidas), um cardápio semanal imprimível, checklist de organização e fichas para suas receitas favoritas. Os bônus não estão incluídos no plano básico.`,
   ],
   [
     "É um livro físico e em qual moeda é pago?",
@@ -225,6 +344,314 @@ function Index() {
             {formatPrice(offer.basic.price)}
           </p>
         </section>
+        <section className="section carousel-section">
+          <div className="section-heading container">
+            <p className="eyebrow">Simples, caseiras, possíveis</p>
+            <h2>Mais ideias. Menos “e agora, o que eu faço?”</h2>
+            <p>
+              Uma amostra dos jantares práticos, pratos que as crianças adoram e sobremesas fáceis
+              que inspiram este guia de receitas.
+            </p>
+          </div>
+          <div
+            className="carousel-window"
+            tabIndex={0}
+            aria-label="Exemplos ilustrativos de jantares, pratos infantis e sobremesas"
+          >
+            <div className="recipe-track">
+              {[...recipes, ...recipes].map((r, i) => (
+                <figure
+                  className="recipe-card recipe-pair-card"
+                  key={`${r.title}-${i}`}
+                  aria-hidden={i >= recipes.length}
+                >
+                  <div className="recipe-pair">
+                    <img
+                      className="recipe-pair-photo"
+                      src={r.image}
+                      alt={i >= recipes.length ? "" : `Foto real do prato: ${r.title}`}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                    />
+                    <img
+                      className="recipe-pair-sheet"
+                      src={r.deliverable}
+                      alt={i >= recipes.length ? "" : `Ficha entregável da receita: ${r.title}`}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                    />
+                  </div>
+                  <figcaption>{r.title}</figcaption>
+                  <p>{r.detail}</p>
+                </figure>
+              ))}
+            </div>
+          </div>
+          <p className="example-note">
+            Fotografias ilustrativas. Não são depoimentos de compradores.
+          </p>
+        </section>
+        <section className="section fichas-section">
+          <div className="container">
+            <div className="section-heading">
+              <p className="eyebrow">Por dentro de cada receita</p>
+              <h2>As fichas visuais possuem</h2>
+              <p>
+                Tudo organizado de forma direta para você bater o olho no celular e já ir para a
+                cozinha, sem textos longos ou confusos.
+              </p>
+            </div>
+            <div className="fichas-grid">
+              {[
+                {
+                  icon: UtensilsCrossed,
+                  title: "Visualização rápida do prato",
+                  text: "Layout limpo para você identificar a receita na hora, incluindo jantares, opções infantis e sobremesas.",
+                },
+                {
+                  icon: ListChecks,
+                  title: "Ingredientes com medidas caseiras",
+                  text: "Lista organizada com quantidades claras em colheres, xícaras e gramas usando itens do dia a dia.",
+                },
+                {
+                  icon: ChefHat,
+                  title: "Passo a passo direto ao ponto",
+                  text: "Etapas curtas e fáceis de acompanhar enquanto cozinha, sem termos complicados.",
+                },
+                {
+                  icon: Clock3,
+                  title: "Tempo estimado e rendimento",
+                  text: "Indicação prática do tempo médio de preparo (como opções de 15 a 30 min) e número de porções.",
+                },
+                {
+                  icon: Repeat,
+                  title: "Substituições inteligentes",
+                  text: "Sugestões de troca para adaptar a receita ao que você tem na geladeira ou ao gosto das crianças.",
+                },
+                {
+                  icon: BookmarkCheck,
+                  title: "Conservação e aproveitamento",
+                  text: "Dicas simples de armazenamento e congelamento para facilitar os próximos dias da semana.",
+                },
+              ].map(({ icon: Icon, title, text }) => (
+                <article className="ficha-card" key={title}>
+                  <span className="ficha-icon">
+                    <Icon size={20} />
+                  </span>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section className="urgency-section">
+          <div className="container">
+            <div className="urgency-box">
+              <p className="urgency-badge">
+                <Clock3 size={14} /> CONDIÇÃO ESPECIAL DISPONÍVEL HOJE
+              </p>
+              <h2>Não espere dar 19h e a fome apertar para decidir o jantar de hoje.</h2>
+              <p className="urgency-copy">
+                Garanta agora o seu guia digital por apenas{" "}
+                <strong>{formatPrice(offer.basic.price)}</strong> no plano básico (valor de
+                referência {formatPrice(offer.basic.anchor)}) ou leve o Kit Completo com os{" "}
+                {offer.complete.bonusCount} bônus por{" "}
+                <strong>{formatPrice(offer.complete.price)}</strong> antes que essa condição saia do
+                ar.
+              </p>
+              <Button variant="purchase" size="purchase" onClick={showPlans}>
+                QUERO GARANTIR OS PLANOS AGORA
+                <ArrowRight />
+              </Button>
+              <p className="micro">
+                <Smartphone size={13} /> Material digital · Pagamento único, sem mensalidades
+              </p>
+            </div>
+          </div>
+        </section>
+        <section className="section target-section">
+          <div className="container target-grid">
+            <div className="target-media">
+              <img
+                src={womanCooking}
+                alt="Mulher sorrindo em casa preparando um jantar caseiro prático no fogão"
+                loading="lazy"
+                referrerPolicy="no-referrer"
+              />
+            </div>
+            <div className="target-content">
+              <p className="eyebrow">Para a sua rotina real</p>
+              <h2>Esse material é para você que deseja</h2>
+              <ul className="target-list">
+                {targetDesires.map((item) => (
+                  <li key={item}>
+                    <Check />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <Button variant="purchase" size="purchase" onClick={showPlans}>
+                QUERO ESSE MATERIAL AGORA
+                <ArrowRight />
+              </Button>
+            </div>
+          </div>
+        </section>
+        <section className="section material-carousel-section">
+          <div className="section-heading container">
+            <p className="eyebrow">Por dentro do guia digital</p>
+            <h2>Veja como o material é por dentro</h2>
+            <p>
+              Uma prévia das fichas visuais de receitas, pratos infantis, sobremesas fáceis e
+              organizadores que você pode acessar no celular ou computador.
+            </p>
+          </div>
+          <div
+            className="carousel-window"
+            tabIndex={0}
+            aria-label="Prévia ilustrativa das páginas e materiais digitais do guia"
+          >
+            <div className="recipe-track">
+              {[
+                ...materialPreviews,
+                ...materialPreviews,
+                ...materialPreviews,
+                ...materialPreviews,
+              ].map((m, i) => (
+                <figure
+                  className="recipe-card material-card"
+                  key={`${m.title}-${i}`}
+                  aria-hidden={i >= materialPreviews.length}
+                >
+                  <img
+                    src={m.image}
+                    alt={i >= materialPreviews.length ? "" : m.title}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                  />
+                  <figcaption>{m.title}</figcaption>
+                  <p>{m.detail}</p>
+                </figure>
+              ))}
+            </div>
+          </div>
+          <p className="example-note">
+            Imagens ilustrativas do material digital em telas e formato imprimível.
+          </p>
+        </section>
+        <section className="section deliverables-section">
+          <div className="container">
+            <div className="section-heading">
+              <p className="eyebrow">Conteúdo completo do acesso</p>
+              <h2>Tudo o que você vai receber</h2>
+              <p>
+                Veja exatamente o que acompanha o guia principal e todos os bônus do kit completo
+                para resolver seus jantares com tranquilidade.
+              </p>
+            </div>
+            <div className="deliverable-main-card">
+              <div className="deliverable-main-media">
+                <img
+                  src={ebook}
+                  alt="Apresentação do guia digital Jantar no Modo Sobrevivência com 30 receitas"
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
+              <div className="deliverable-main-info">
+                <span className="deliverable-tag">INCLUÍDO NOS DOIS PLANOS</span>
+                <h3>
+                  Guia Principal: {offer.recipeCount} Receitas de Jantar no Modo Sobrevivência
+                </h3>
+                <p className="deliverable-lead">
+                  Acesso digital completo para consultar no celular, tablet ou computador sempre que
+                  precisar decidir o que cozinhar.
+                </p>
+                <ul className="deliverable-checklist">
+                  {basics.map((item) => (
+                    <li key={item}>
+                      <Check />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <div className="deliverables-bonus-head">
+              <span className="deliverable-tag bonus-tag">
+                <Gift size={13} /> EXCLUSIVO DO KIT COMPLETO ({offer.complete.bonusCount} BÔNUS +
+                EXTRAS)
+              </span>
+              <h3>E no Kit Completo você ainda desbloqueia:</h3>
+            </div>
+            <div className="deliverables-grid">
+              {bonusCards.map(({ icon: Icon, image, badge, title, text }) => (
+                <article className="deliverable-card" key={badge}>
+                  <img
+                    className="deliverable-mockup"
+                    src={image}
+                    alt={`Mockup ilustrativo do ${badge}: ${title}`}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                  />
+                  <div className="deliverable-card-top">
+                    <span className="ficha-icon">
+                      <Icon size={20} />
+                    </span>
+                    <span className="deliverable-badge">{badge}</span>
+                  </div>
+                  <h4>{title}</h4>
+                  <p>{text}</p>
+                </article>
+              ))}
+            </div>
+            <div className="deliverables-extras-card">
+              <div className="deliverables-extras-media">
+                <img
+                  src={extrasImg}
+                  alt="Mockup dos materiais extras imprimíveis: Cardápio Semanal, Checklist de Cozinha e Fichas de Receitas Favoritas"
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
+              <div className="deliverables-extras-info">
+                <span className="deliverable-tag bonus-tag">
+                  <ListChecks size={13} /> EXTRAS DO KIT COMPLETO
+                </span>
+                <h3>Cardápio semanal imprimível, checklist e fichas favoritas</h3>
+                <p>
+                  Além dos {offer.complete.bonusCount} bônus, o Kit Completo também acompanha
+                  organizadores prontos para imprimir ou consultar no celular sempre que quiser:
+                </p>
+                <ul className="deliverable-checklist">
+                  <li>
+                    <Check />
+                    <span>Cardápio semanal imprimível</span>
+                  </li>
+                  <li>
+                    <Check />
+                    <span>Checklist de organização da cozinha</span>
+                  </li>
+                  <li>
+                    <Check />
+                    <span>Fichas para receitas favoritas da família</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div className="deliverables-cta">
+              <Button variant="purchase" size="purchase" onClick={showPlans}>
+                QUERO VER OS PLANOS E GARANTIR AGORA
+                <ArrowRight />
+              </Button>
+              <p className="micro">
+                <Smartphone size={13} /> Compare o plano básico ({formatPrice(offer.basic.price)}) e
+                o kit completo ({formatPrice(offer.complete.price)}) logo abaixo
+              </p>
+            </div>
+          </div>
+        </section>
         <section className="section practice-section">
           <div className="container">
             <div className="section-heading">
@@ -286,44 +713,6 @@ function Index() {
             <p className="example-note">Imagens ilustrativas do guia de receitas e dos preparos.</p>
           </div>
         </section>
-        <section className="section container">
-          <div className="section-heading">
-            <p className="eyebrow">Pensado para a sua rotina</p>
-            <h2>Para você, que quer...</h2>
-          </div>
-          <div className="desires">
-            {[
-              {
-                icon: Clock3,
-                title: "Parar de pensar tanto no jantar",
-                text: "Ter ideias organizadas quando a sua energia já está no mínimo.",
-              },
-              {
-                icon: Wallet,
-                title: "Aproveitar o que tem em casa",
-                text: "Usar ingredientes do dia a dia e dar novas opções ao seu cardápio.",
-              },
-              {
-                icon: ChefHat,
-                title: "Cozinhar sem complicação",
-                text: "Seguir passos simples, com opções de poucas etapas e menos louça.",
-              },
-              {
-                icon: Heart,
-                title: "Aproveitar mais a sua família",
-                text: "Gastar menos energia decidindo o que fazer e viver a noite com mais calma.",
-              },
-            ].map(({ icon: Icon, title, text }) => (
-              <div className="desire" key={title}>
-                <Icon />
-                <div>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
         <section className="pause-band">
           <Heart />
           <h2>
@@ -337,41 +726,33 @@ function Index() {
           </p>
           <CTA short />
         </section>
-        <section className="section carousel-section">
-          <div className="section-heading container">
-            <p className="eyebrow">Simples, caseiras, possíveis</p>
-            <h2>Mais ideias. Menos “e agora, o que eu faço?”</h2>
-            <p>Uma amostra do tipo de jantar que inspira este guia de receitas.</p>
-          </div>
-          <div
-            className="carousel-window"
-            tabIndex={0}
-            aria-label="Exemplos ilustrativos de jantares"
-          >
-            <div className="recipe-track">
-              {[...recipes, ...recipes].map((r, i) => (
-                <figure
-                  className="recipe-card"
-                  key={`${r.title}-${i}`}
-                  aria-hidden={i >= recipes.length}
-                >
-                  <img src={r.image} alt={i >= recipes.length ? "" : r.title} loading="lazy" />
-                  <figcaption>{r.title}</figcaption>
-                  <p>{r.detail}</p>
-                </figure>
-              ))}
+        <section className="section social-proof-section">
+          <div className="container">
+            <div className="section-heading social-proof-heading">
+              <p className="eyebrow">Prova social</p>
+              <h2>
+                Resultados <span>reais</span> de quem já comprou
+              </h2>
+              <p>
+                Mensagens, prints e fotos enviadas por famílias usando as receitas no dia a dia.
+              </p>
+            </div>
+            <div className="social-proof-visual">
+              <img
+                src={socialProofImg}
+                alt="Depoimentos e fotos reais de clientes no Facebook, WhatsApp e Instagram sobre o guia Jantar no Modo Sobrevivência"
+                loading="lazy"
+                referrerPolicy="no-referrer"
+              />
             </div>
           </div>
-          <p className="example-note">
-            Fotografias ilustrativas. Não são depoimentos de compradores.
-          </p>
         </section>
         <section className="section offer-section" ref={plansRef} id="planos">
           <div className="container">
             <div className="section-heading">
               <p className="eyebrow">Seu próximo jantar começa aqui</p>
-              <h2>Tudo o que você vai receber</h2>
-              <p>Escolha o apoio que melhor se adapta à sua rotina.</p>
+              <h2>Escolha o seu plano</h2>
+              <p>Selecione o formato que melhor se adapta à sua rotina hoje.</p>
             </div>
             <div className="plans">
               <article className="plan">
@@ -382,8 +763,8 @@ function Index() {
                 </p>
                 <img
                   className="plan-image"
-                  src={ebook}
-                  alt="Guia digital com 30 jantares práticos"
+                  src={planoBasicoImg}
+                  alt="Mockup do Plano Básico: guia Jantar no Modo Sobrevivência com 30 receitas práticas, fichas e visualização no celular"
                   loading="lazy"
                   referrerPolicy="no-referrer"
                 />
@@ -422,8 +803,8 @@ function Index() {
                 </p>
                 <img
                   className="plan-image"
-                  src={ebook}
-                  alt="Apresentação do guia de receitas incluído no kit completo"
+                  src={kitCompletoImg}
+                  alt="Mockup do Kit Completo: guia principal, cadernos dos 6 bônus, prancheta com cardápio e lista, tablet e celular"
                   loading="lazy"
                   referrerPolicy="no-referrer"
                 />
