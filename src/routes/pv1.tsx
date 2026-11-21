@@ -324,6 +324,38 @@ function Pv1() {
   const [sticky, setSticky] = useState(false);
 
   useEffect(() => {
+    const win = window as Window & { pixelId?: string };
+    win.pixelId = "6b02139bafa6b37c60269816";
+
+    const head = document.head || document.documentElement;
+    const created: HTMLScriptElement[] = [];
+
+    if (!document.querySelector('script[src="https://cdn.utmify.com.br/scripts/pixel/pixel.js"]')) {
+      const pixelScript = document.createElement("script");
+      pixelScript.src = "https://cdn.utmify.com.br/scripts/pixel/pixel.js";
+      pixelScript.async = true;
+      pixelScript.defer = true;
+      head.appendChild(pixelScript);
+      created.push(pixelScript);
+    }
+
+    if (!document.querySelector('script[src="https://cdn.utmify.com.br/scripts/utms/latest.js"]')) {
+      const utmScript = document.createElement("script");
+      utmScript.src = "https://cdn.utmify.com.br/scripts/utms/latest.js";
+      utmScript.async = true;
+      utmScript.defer = true;
+      utmScript.setAttribute("data-utmify-prevent-xcod-sck", "");
+      utmScript.setAttribute("data-utmify-prevent-subids", "");
+      head.appendChild(utmScript);
+      created.push(utmScript);
+    }
+
+    return () => {
+      created.forEach((script) => script.remove());
+    };
+  }, []);
+
+  useEffect(() => {
     const update = () =>
       setSticky(
         window.scrollY > 750 &&
