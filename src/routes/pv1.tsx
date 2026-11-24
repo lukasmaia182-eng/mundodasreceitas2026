@@ -57,23 +57,32 @@ import extrasImg from "@/assets/images/picole_diff_extras_v2_1795273571158.jpg";
 export const Route = createFileRoute("/pv1")({
   head: () => ({
     meta: [
-      { title: "+ de 100 Receitas de Picolés Gourmet Recheados | Guia Digital" },
+      { title: "+100 Receitas Ilustradas de Picolés Recheados Cremosos | Para Fazer e Vender" },
       {
         name: "description",
         content:
-          "Aprenda a fazer mais de 100 receitas de picolés gourmet recheados com passo a passo simples para sua família ou para começar em casa. A partir de R$19,90.",
+          "Aprenda a fazer picolés recheados cremosos com receitas ilustradas passo a passo. Plano básico R$19,90 e kit completo R$29,90.",
       },
       {
         property: "og:title",
-        content: "+ de 100 Receitas de Picolés Gourmet Recheados",
+        content: "+100 Receitas Ilustradas de Picolés Recheados Cremosos | Para Fazer e Vender",
       },
       {
         property: "og:description",
         content:
-          "Recheios cremosos, casquinhas de chocolate e combinações irresistíveis para preparar em casa. Plano básico R$19,90 e kit completo R$29,90.",
+          "Aprenda a fazer picolés recheados cremosos com receitas ilustradas passo a passo. Plano básico R$19,90 e kit completo R$29,90.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      {
+        name: "twitter:title",
+        content: "+100 Receitas Ilustradas de Picolés Recheados Cremosos | Para Fazer e Vender",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "Aprenda a fazer picolés recheados cremosos com receitas ilustradas passo a passo. Plano básico R$19,90 e kit completo R$29,90.",
+      },
     ],
   }),
   component: Pv1,
@@ -176,24 +185,24 @@ const recipeFeatures = [
 ];
 
 const targetDesires = [
-  "Aprender a fazer picolés gourmet recheados mesmo começando do zero",
-  "Ter receitas organizadas e fáceis de consultar sempre que precisar",
+  "Aprender a fazer picolés recheados cremosos mesmo começando do zero",
+  "Ter receitas ilustradas, organizadas e fáceis de consultar sempre que precisar",
   "Preparar sobremesas irresistíveis para surpreender a família e os amigos",
-  "Descobrir novas combinações de recheios cremosos e coberturas crocantes",
-  "Ter mais variedade de sabores para montar um cardápio completo",
+  "Descobrir novas combinações de picolés recheados, recheios cremosos e coberturas crocantes",
+  "Ter mais variedade de picolés recheados para montar um cardápio completo",
   "Aprender como calcular custos, definir preços e organizar sua produção",
-  "Criar uma nova oportunidade de renda preparando picolés deliciosos em casa",
+  "Começar a vender seus picolés recheados em casa",
 ];
 
 const mainProductItems = [
-  "Mais de 100 receitas de picolés gourmet recheados",
+  "+100 Receitas Ilustradas de Picolés Recheados Cremosos",
   "Opções clássicas, frutadas, trufadas e gourmet",
   "Sugestões de recheios cremosos e irresistíveis",
   "Ideias de coberturas e combinações especiais",
-  "Passo a passo explicado de forma simples",
+  "Passo a passo ilustrado, explicado de forma simples",
   "Orientações sobre ingredientes e preparo",
   "Sugestões de rendimento e organização",
-  "Guia digital para acessar no celular, tablet ou computador",
+  "Material digital para acessar no celular, tablet ou computador",
 ];
 
 const bonusCards = [
@@ -201,14 +210,14 @@ const bonusCards = [
     icon: Calendar,
     image: "/assets/aistudio/Plano_de_Produ__o_Gourmet__Primeiros_30_Dias__1__8b00321a.png",
     badge: "BÔNUS 01",
-    title: "Plano de Produção dos Primeiros 30 Dias",
+    title: "Plano de Produção dos Primeiros 30 Dias de Picolés Recheados",
     text: "Um cronograma prático para organizar os sabores e dar os primeiros passos na produção.",
   },
   {
     icon: Calculator,
     image: bonus02Img,
     badge: "BÔNUS 02",
-    title: "Guia de Precificação dos Picolés Gourmet",
+    title: "Guia de Preço do Picolé Recheado",
     text: "Aprenda de forma simples como calcular seus ingredientes e definir preços com mais confiança.",
   },
   {
@@ -222,40 +231,40 @@ const bonusCards = [
     icon: Package,
     image: bonus04Img,
     badge: "BÔNUS 04",
-    title: "Embalagens e Apresentação Gourmet",
+    title: "Embalagens e Apresentação dos Picolés Recheados",
     text: "Ideias simples de embalagens e cuidados visuais para deixar seus picolés com aparência irresistível.",
   },
   {
     icon: BookmarkCheck,
     image: bonus05Img,
     badge: "BÔNUS 05",
-    title: "Cardápio de Picolés Pronto para Personalizar",
+    title: "Cardápio de Picolés Recheados Pronto para Personalizar",
     text: "Modelos de cardápio para organizar seus sabores e apresentar suas opções aos clientes.",
   },
   {
     icon: Megaphone,
     image: bonus06Img,
     badge: "BÔNUS 06",
-    title: "Clientes para Seus Picolés",
+    title: "Como Conseguir Clientes para Seus Picolés Recheados",
     text: "Estratégias simples para divulgar seus picolés para vizinhos, amigos, redes sociais e clientes próximos.",
   },
 ];
 
 const basicPlanItems = [
-  "+ de 100 receitas de picolés gourmet recheados",
+  "+100 Receitas Ilustradas de Picolés Recheados Cremosos",
   "Bases cremosas e combinações de sabores",
   "Sugestões de recheios e coberturas",
-  "Passo a passo para iniciantes",
-  "Guia digital para celular ou computador",
+  "Passo a passo ilustrado para iniciantes",
+  "Material digital para celular, tablet ou computador",
 ];
 
 const completeBonusNames = [
-  "Plano de Produção dos Primeiros 30 Dias",
-  "Guia de Precificação dos Picolés Gourmet",
+  "Plano de Produção dos Primeiros 30 Dias de Picolés Recheados",
+  "Guia de Preço do Picolé Recheado",
   "Recheios e Coberturas Premium",
-  "Embalagens e Apresentação Gourmet",
-  "Cardápio de Picolés Pronto para Personalizar",
-  "Clientes para Seus Picolés",
+  "Embalagens e Apresentação dos Picolés Recheados",
+  "Cardápio de Picolés Recheados Pronto para Personalizar",
+  "Como Conseguir Clientes para Seus Picolés Recheados",
 ];
 
 const extrasList = [
@@ -311,9 +320,9 @@ function Brand() {
         <Snowflake size={20} />
       </span>
       <span>
-        + DE 100 RECEITAS DE
+        RECEITAS ILUSTRADAS DE
         <br />
-        PICOLÉS GOURMET
+        PICOLÉS RECHEADOS
       </span>
     </div>
   );
@@ -378,13 +387,13 @@ function Pv1() {
       <main>
         <section className="hero container">
           <p className="eyebrow">
-            <Sparkles size={14} /> + DE {picolesOffer.recipeCount} RECEITAS DE PICOLÉS GOURMET
-            RECHEADOS
+            <Sparkles size={14} /> +{picolesOffer.recipeCount} RECEITAS ILUSTRADAS DE PICOLÉS
+            RECHEADOS CREMOSOS
           </p>
           <h1>
-            Acesse as +{picolesOffer.recipeCount} Receitas de{" "}
-            <span className="hl-berry">Picolés Gourmet Recheados</span> que já ajudaram mais de 3
-            mil pessoas a <span className="hl-pistache">faturar com picolé</span> todos os dias
+            Acesse as +{picolesOffer.recipeCount} Receitas Ilustradas de{" "}
+            <span className="hl-berry">Picolés Recheados Cremosos</span> que já ajudaram mais de 3
+            mil pessoas a <span className="hl-pistache">vender</span> todos os dias
           </h1>
           <div className="hero-image">
             <img
@@ -393,16 +402,17 @@ function Pv1() {
               fetchPriority="high"
             />
             <span className="image-tag">
-              <Heart size={14} /> Recheios cremosos. Sabores irresistíveis. Uma nova oportunidade
-              para começar em casa.
+              <Heart size={14} /> Torne o seu começo na venda de picolés mais fácil e rápido, mesmo
+              sem experiência, com receitas ilustradas passo a passo, testadas e aprovadas por mais
+              de 3 mil pessoas.
             </span>
           </div>
           <p className="hero-copy">
-            Descubra mais de {picolesOffer.recipeCount} receitas de picolés gourmet com recheios
-            supercremosos, casquinhas de chocolate e combinações deliciosas para preparar em casa,
-            mesmo que você nunca tenha feito um picolé antes. Transforme ingredientes simples em
-            sobremesas especiais para sua família ou para começar a vender e conquistar seus
-            primeiros clientes.
+            Descubra mais de {picolesOffer.recipeCount} receitas ilustradas de picolés recheados
+            com recheios supercremosos, casquinhas de chocolate e combinações deliciosas para
+            preparar em casa, mesmo que você nunca tenha feito um picolé antes. Transforme
+            ingredientes simples em sobremesas especiais para sua família ou para começar a vender
+            e conquistar seus primeiros clientes.
           </p>
           <div className="hero-bullets">
             {[
@@ -417,7 +427,7 @@ function Pv1() {
             ))}
           </div>
           <Button variant="purchase" size="purchase" onClick={showPlans}>
-            QUERO APRENDER A FAZER PICOLÉS RECHEADOS
+            QUERO AS 100 RECEITAS DE PICOLÉS RECHEADOS
             <ArrowRight />
           </Button>
           <p className="micro">
@@ -485,7 +495,8 @@ function Pv1() {
             <div className="section-heading">
               <p className="eyebrow">Por dentro de cada receita</p>
               <h2>
-                Tudo explicado para você preparar seus picolés com mais segurança e confiança.
+                Tudo explicado, passo a passo e com fichas ilustradas, para você preparar seus
+                picolés recheados com mais segurança.
               </h2>
               <p>
                 Chega de tentar adivinhar quantidades, procurar vídeos diferentes ou ficar na dúvida
@@ -505,7 +516,7 @@ function Pv1() {
             </div>
             <div className="fichas-cta">
               <Button variant="purchase" size="purchase" onClick={showPlans}>
-                QUERO TER ACESSO ÀS RECEITAS
+                QUERO AS 100 RECEITAS DE PICOLÉS RECHEADOS
                 <ArrowRight />
               </Button>
             </div>
@@ -526,7 +537,7 @@ function Pv1() {
                 <strong>{formatPrice(picolesOffer.complete.price)}</strong>.
               </p>
               <Button variant="purchase" size="purchase" onClick={showPlans}>
-                QUERO GARANTIR MEU ACESSO AGORA
+                QUERO AS 100 RECEITAS DE PICOLÉS RECHEADOS
                 <ArrowRight />
               </Button>
               <p className="micro">
@@ -558,7 +569,7 @@ function Pv1() {
                 ))}
               </ul>
               <Button variant="purchase" size="purchase" onClick={showPlans}>
-                QUERO COMEÇAR A FAZER MEUS PICOLÉS
+                QUERO AS 100 RECEITAS DE PICOLÉS RECHEADOS
                 <ArrowRight />
               </Button>
             </div>
@@ -706,7 +717,7 @@ function Pv1() {
 
             <div className="deliverables-cta">
               <Button variant="purchase" size="purchase" onClick={showPlans}>
-                QUERO O KIT COMPLETO COM OS 6 BÔNUS
+                QUERO AS 100 RECEITAS DE PICOLÉS RECHEADOS
                 <ArrowRight />
               </Button>
               <p className="micro">
@@ -784,7 +795,7 @@ function Pv1() {
             </div>
             <div className="practice-cta">
               <Button variant="purchase" size="purchase" onClick={showPlans}>
-                QUERO COMEÇAR AGORA
+                QUERO AS 100 RECEITAS DE PICOLÉS RECHEADOS
                 <ArrowRight />
               </Button>
             </div>
@@ -972,7 +983,7 @@ function Pv1() {
           <div className="closing">
             <h3>SEU PRIMEIRO PICOLÉ GOURMET PODE COMEÇAR HOJE!</h3>
             <Button variant="purchase" size="purchase" onClick={showPlans}>
-              QUERO APRENDER A FAZER PICOLÉS RECHEADOS
+              QUERO AS 100 RECEITAS DE PICOLÉS RECHEADOS
               <ArrowRight />
             </Button>
           </div>
