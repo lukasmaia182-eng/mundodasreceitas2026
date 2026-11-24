@@ -251,6 +251,34 @@ img {
 .hero h1 span {
   color: var(--primary);
 }
+.theme-gelateria .hero h1 {
+  color: oklch(0.31 0.06 48);
+}
+.theme-gelateria .hero h1 .hl-berry {
+  color: oklch(0.56 0.2 12);
+}
+.theme-gelateria .hero h1 .hl-pistache {
+  color: oklch(0.42 0.13 148);
+  background: oklch(0.9 0.09 148 / 0.6);
+  border-radius: 7px;
+  padding: 0 7px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .theme-gelateria .hero h1 .hl-berry {
+    background-image: linear-gradient(
+      96deg,
+      oklch(0.67 0.19 352) 0%,
+      oklch(0.61 0.21 5) 55%,
+      oklch(0.54 0.19 20) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+}
 .hero-image {
   position: relative;
   max-width: 880px;

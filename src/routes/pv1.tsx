@@ -383,10 +383,8 @@ function Pv1() {
           </p>
           <h1>
             Acesse as +{picolesOffer.recipeCount} Receitas de{" "}
-            <span>
-              Picolés Gourmet Recheados que já ajudaram mais de 3 mil pessoas a faturar com picolé
-              todos os dias
-            </span>
+            <span className="hl-berry">Picolés Gourmet Recheados</span> que já ajudaram mais de 3
+            mil pessoas a <span className="hl-pistache">faturar com picolé</span> todos os dias
           </h1>
           <div className="hero-image">
             <img
