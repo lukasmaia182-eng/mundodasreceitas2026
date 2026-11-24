@@ -382,7 +382,11 @@ function Pv1() {
             RECHEADOS
           </p>
           <h1>
-            Aprenda a fazer <span>picolés gourmet recheados</span> que encantam no primeiro pedaço!
+            Acesse as +{picolesOffer.recipeCount} Receitas de{" "}
+            <span>
+              Picolés Gourmet Recheados que já ajudaram mais de 3 mil pessoas a faturar com picolé
+              todos os dias
+            </span>
           </h1>
           <div className="hero-image">
             <img
