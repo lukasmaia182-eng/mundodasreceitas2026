@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { offer, picolesOffer } from "@/lib/offer";
+import { conesOffer, offer, picolesOffer } from "@/lib/offer";
 
 describe("Confirmed offer", () => {
   it("prices the basic plan at 10 Brazilian reais", () => {
@@ -34,6 +34,25 @@ describe("PV1 Picoles Gourmet offer", () => {
   it("points basic and complete plans to the confirmed checkout URLs", () => {
     expect(picolesOffer.checkout.basic).toBe("https://app.zuptos.com.br/checkout/32a5e18b1b1fa1be");
     expect(picolesOffer.checkout.complete).toBe(
+      "https://app.zuptos.com.br/checkout/3b9cfd8e67fd8249",
+    );
+  });
+});
+
+describe("PV2 Cones Trufados Recheados offer", () => {
+  it("prices the basic plan at 19.90 and complete plan at 29.90 BRL", () => {
+    expect(conesOffer.currency).toBe("BRL");
+    expect(conesOffer.basic.price).toBe(19.9);
+    expect(conesOffer.complete.price).toBe(29.9);
+  });
+  it("includes over 100 recipes and 6 bonuses only in the complete plan", () => {
+    expect(conesOffer.recipeCount).toBe(100);
+    expect(conesOffer.basic.bonusCount).toBe(0);
+    expect(conesOffer.complete.bonusCount).toBe(6);
+  });
+  it("points basic and complete plans to the confirmed checkout URLs", () => {
+    expect(conesOffer.checkout.basic).toBe("https://app.zuptos.com.br/checkout/32a5e18b1b1fa1be");
+    expect(conesOffer.checkout.complete).toBe(
       "https://app.zuptos.com.br/checkout/3b9cfd8e67fd8249",
     );
   });

@@ -22,4 +22,12 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).toBe("/pv1");
   });
+
+  it("matches a page for /pv2 instead of falling back to not found", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/pv2");
+
+    expect(matches.at(-1)?.routeId).toBe("/pv2");
+  });
 });

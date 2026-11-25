@@ -408,11 +408,11 @@ function Pv1() {
             </span>
           </div>
           <p className="hero-copy">
-            Descubra mais de {picolesOffer.recipeCount} receitas ilustradas de picolés recheados
-            com recheios supercremosos, casquinhas de chocolate e combinações deliciosas para
-            preparar em casa, mesmo que você nunca tenha feito um picolé antes. Transforme
-            ingredientes simples em sobremesas especiais para sua família ou para começar a vender
-            e conquistar seus primeiros clientes.
+            Descubra mais de {picolesOffer.recipeCount} receitas ilustradas de picolés recheados com
+            recheios supercremosos, casquinhas de chocolate e combinações deliciosas para preparar
+            em casa, mesmo que você nunca tenha feito um picolé antes. Transforme ingredientes
+            simples em sobremesas especiais para sua família ou para começar a vender e conquistar
+            seus primeiros clientes.
           </p>
           <div className="hero-bullets">
             {[
