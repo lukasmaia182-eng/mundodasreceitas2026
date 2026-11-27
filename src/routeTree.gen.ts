@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as Pv1RouteImport } from './routes/pv1'
 import { Route as Pv2RouteImport } from './routes/pv2'
+import { Route as Pv3RouteImport } from './routes/pv3'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +29,44 @@ const Pv2Route = Pv2RouteImport.update({
   path: '/pv2',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Pv3Route = Pv3RouteImport.update({
+  id: '/pv3',
+  path: '/pv3',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/pv1': typeof Pv1Route
   '/pv2': typeof Pv2Route
+  '/pv3': typeof Pv3Route
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/pv1': typeof Pv1Route
   '/pv2': typeof Pv2Route
+  '/pv3': typeof Pv3Route
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/pv1': typeof Pv1Route
   '/pv2': typeof Pv2Route
+  '/pv3': typeof Pv3Route
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/pv1' | '/pv2'
+  fullPaths: '/' | '/pv1' | '/pv2' | '/pv3'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/pv1' | '/pv2'
-  id: '__root__' | '/' | '/pv1' | '/pv2'
+  to: '/' | '/pv1' | '/pv2' | '/pv3'
+  id: '__root__' | '/' | '/pv1' | '/pv2' | '/pv3'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   Pv1Route: typeof Pv1Route
   Pv2Route: typeof Pv2Route
+  Pv3Route: typeof Pv3Route
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +92,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Pv2RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pv3': {
+      id: '/pv3'
+      path: '/pv3'
+      fullPath: '/pv3'
+      preLoaderRoute: typeof Pv3RouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +106,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   Pv1Route: Pv1Route,
   Pv2Route: Pv2Route,
+  Pv3Route: Pv3Route,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
