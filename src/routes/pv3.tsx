@@ -33,11 +33,11 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { conesOffer, formatPrice } from "@/lib/offer";
-import heroMockupImg from "@/assets/images/pizzabox_hero_mockup_1795817357099.jpg";
-import kinderPizzaImg from "@/assets/images/pizzabox_kinder_pizza_1795817356552.jpg";
-import ferreroPizzaImg from "@/assets/images/pizzabox_ferrero_pizza_1795817356785.jpg";
-import nutellaOreoPizzaImg from "@/assets/images/pizzabox_nutella_morango_1795817357618.jpg";
-import ovenOrdersImg from "@/assets/images/pizzabox_forno_ifood_1795817359199.jpg";
+import heroMockupImg from "@/assets/images/pizzabox_gift_hero_mockup_v2.jpg";
+import kinderPizzaImg from "@/assets/images/pizzabox_gift_kinder.jpg";
+import ferreroPizzaImg from "@/assets/images/pizzabox_gift_ferrero.jpg";
+import nutellaOreoPizzaImg from "@/assets/images/pizzabox_gift_nutella_oreo.jpg";
+import ovenOrdersImg from "@/assets/images/pizzabox_gift_kitchen_orders.jpg";
 import proKitMockupImg from "@/assets/images/pizzabox_kit_pro_1795817359685.jpg";
 
 export const Route = createFileRoute("/pv3")({
@@ -250,7 +250,8 @@ const salesFormats = [
   "Pizzas doces individuais.",
   "Pizzas gourmet tradicionais.",
   "Minipizzas de chocolate.",
-  "PizzaBox com sabores variados.",
+  "PizzaBox presenteável com visor transparente.",
+  "Pizzas doces em caixas de presente.",
   "Combos de pizzas salgadas e doces.",
   "Sobremesas para delivery.",
   "Pedidos pelo WhatsApp.",
@@ -398,15 +399,15 @@ const bonusCards = [
     icon: Package,
     badge: "BÔNUS 04",
     title: "EMBALAGENS E APRESENTAÇÃO QUE DESPERTAM DESEJO",
-    text: "Aprenda a valorizar suas pizzas doces utilizando caixas, embalagens, etiquetas e apresentações que transmitam profissionalismo.",
+    text: "Aprenda a valorizar suas pizzas doces com caixas de presente, visores transparentes, faixas, etiquetas e apresentações que despertam desejo antes mesmo de abrir a caixa.",
     benefits: [
-      "Caixas para pizzas gourmet.",
+      "Caixas de presente para pizzas gourmet.",
+      "Caixas com visor transparente.",
       "Embalagens para minipizzas.",
-      "Apresentações para delivery.",
+      "Faixas, laços e etiquetas personalizadas.",
       "Identidade visual das embalagens.",
-      "PizzaBox presenteável.",
+      "PizzaBox presenteável para datas comemorativas.",
       "Cuidados durante o transporte.",
-      "Ideias para datas comemorativas.",
     ],
   },
   {
@@ -472,7 +473,7 @@ const galleryPhotos = [
   {
     image: kinderPizzaImg,
     title: "Pizza Kinder Bueno Gourmet",
-    detail: "Creme branco e avelã com pedaços de chocolate na caixa de entrega.",
+    detail: "Creme branco e avelã com pedaços de chocolate na caixa de presente com visor transparente.",
   },
   {
     image: ferreroPizzaImg,
@@ -482,18 +483,18 @@ const galleryPhotos = [
   {
     image: nutellaOreoPizzaImg,
     title: "Pizza Nutella com Morango & Oreo",
-    detail: "Apresentação vibrante de frutas frescas e biscoito Oreo no PizzaBox.",
+    detail: "Apresentação vibrante de frutas frescas e biscoito Oreo na caixa presenteável.",
   },
 ];
 
 const inspirationHighlights = [
-  "Pizzas de Kinder Bueno em caixas premium.",
+  "Pizzas de Kinder Bueno em caixas de presente.",
   "Pizzas de Ferrero Rocher com finalizações gourmet.",
   "Pizzas de Oreo com coberturas cremosas.",
   "Pizzas de Nutella com morangos frescos.",
   "Minipizzas de chocolates variados.",
   "PizzaBox com quatro sabores diferentes.",
-  "Pizzas doces com embalagens personalizadas.",
+  "Caixas com visor transparente que valorizam o produto.",
   "Combos de pizzas salgadas e sobremesas.",
   "Encomendas organizadas para delivery.",
   "Cardápio digital apresentado pelo celular.",
@@ -708,7 +709,7 @@ function Pv3() {
           <div className="hero-image">
             <img
               src={heroMockupImg}
-              alt="Mockup do PizzaBox Gourmet com catálogo impresso, tablet, smartphone com ficha visual de produção e diversas pizzas doces gourmet em caixas de delivery"
+              alt="Mockup do PizzaBox Gourmet com catálogo impresso, tablet e smartphone ao lado de pizzas doces gourmet em caixas de presente com visor transparente"
               fetchPriority="high"
               referrerPolicy="no-referrer"
             />
@@ -916,7 +917,7 @@ function Pv3() {
             <div className="opportunity-media">
               <img
                 src={ovenOrdersImg}
-                alt="Pizzaiola caseira sorrindo ao lado do forno doméstico segurando pizza doce gourmet na caixa PizzaBox e visualizando novo pedido pelo aplicativo de delivery"
+                alt="Pizzaiola caseira sorrindo ao lado do forno doméstico segurando pizza doce gourmet em caixa de presente com visor transparente e visualizando novo pedido pelo aplicativo de delivery"
                 loading="lazy"
                 referrerPolicy="no-referrer"
               />
