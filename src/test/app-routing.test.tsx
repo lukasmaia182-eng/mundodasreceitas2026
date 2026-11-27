@@ -30,4 +30,12 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).toBe("/pv2");
   });
+
+  it("matches a page for /pv3 instead of falling back to not found", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/pv3");
+
+    expect(matches.at(-1)?.routeId).toBe("/pv3");
+  });
 });
