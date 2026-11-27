@@ -10,9 +10,9 @@ import {
   Check,
   ChefHat,
   ClipboardList,
+  Clock3,
   Compass,
   Cookie,
-  Flame,
   Gift,
   Heart,
   Layers,
@@ -37,8 +37,22 @@ import heroMockupImg from "@/assets/images/pizzabox_gift_hero_mockup_v2.jpg";
 import kinderPizzaImg from "@/assets/images/pizzabox_gift_kinder.jpg";
 import ferreroPizzaImg from "@/assets/images/pizzabox_gift_ferrero.jpg";
 import nutellaOreoPizzaImg from "@/assets/images/pizzabox_gift_nutella_oreo.jpg";
-import ovenOrdersImg from "@/assets/images/pizzabox_gift_kitchen_orders.jpg";
+import kitchenOrdersImg from "@/assets/images/pizzabox_kitchen_no_oven_1795820095161.jpg";
 import proKitMockupImg from "@/assets/images/pizzabox_kit_pro_1795817359685.jpg";
+import fichaKinderMockupImg from "@/assets/images/pizzabox_ficha_kinder_mockup_1795821246030.jpg";
+import fichaFerreroMockupImg from "@/assets/images/pizzabox_ficha_ferrero_mockup_1795821268534.jpg";
+import fichaOreoMockupImg from "@/assets/images/pizzabox_ficha_oreo_mockup_1795821251189.jpg";
+import fichaNutellaMorangoMockupImg from "@/assets/images/pizzabox_ficha_nutella_morango_mockup_1795821248888.jpg";
+import fichaKitKatMockupImg from "@/assets/images/pizzabox_ficha_kitkat_mockup_1795821269795.jpg";
+import fichaMmsMockupImg from "@/assets/images/pizzabox_ficha_mms_mockup_1795821269790.jpg";
+import catalogoCardapioMockupImg from "@/assets/images/pizzabox_catalogo_cardapio_mockup_1795821271041.jpg";
+import gestaoProducaoMockupImg from "@/assets/images/pizzabox_gestao_producao_mockup_1795821271198.jpg";
+import bonus01MockupImg from "@/assets/images/pizzabox_bonus_01_plano30_1795821929094.jpg";
+import bonus02MockupImg from "@/assets/images/pizzabox_bonus_02_precificacao_1795821930491.jpg";
+import bonus03MockupImg from "@/assets/images/pizzabox_bonus_03_cremes_1795821930855.jpg";
+import bonus04MockupImg from "@/assets/images/pizzabox_bonus_04_embalagens_1795821932737.jpg";
+import bonus05MockupImg from "@/assets/images/pizzabox_bonus_05_cardapios_1795821932306.jpg";
+import bonus06MockupImg from "@/assets/images/pizzabox_bonus_06_clientes_1795821933334.jpg";
 
 export const Route = createFileRoute("/pv3")({
   head: () => ({
@@ -108,61 +122,56 @@ const featuredPhotoFlavors = [
   },
 ];
 
-const showcaseFlavors = [
+const recipeSheetSamples = [
   {
-    num: "03.",
-    title: "Oreo Supreme",
-    detail:
-      "Cobertura cremosa de chocolate branco, pedaços generosos de Oreo e finalização com biscoitos triturados.",
-    toneClass: "tasting-tone-chocolate",
+    code: "Receita 001",
+    title: "Brigadeiro Gourmet",
+    image: "/assets/aistudio/Imagem_do_ChatGPT_27_de_nov._de_2026__19_56_05-1_601e7bc2.png",
   },
   {
-    num: "04.",
-    title: "Nutella com Morango",
-    detail:
-      "Uma generosa camada de creme de avelã combinada com morangos frescos e uma apresentação irresistível.",
-    toneClass: "tasting-tone-berry",
+    code: "Receita 002",
+    title: "Ninho com Nutella",
+    image: "/assets/aistudio/Imagem_do_ChatGPT_27_de_nov._de_2026__19_56_06-2_4c4e9721.png",
   },
   {
-    num: "05.",
-    title: "KitKat Crocante",
-    detail:
-      "Chocolate ao leite cremoso, pedaços de KitKat e uma finalização que combina cremosidade e crocância.",
-    toneClass: "tasting-tone-cocoa",
+    code: "Receita 003",
+    title: "Beijinho Cremoso",
+    image: "/assets/aistudio/Imagem_do_ChatGPT_27_de_nov._de_2026__19_56_07-3_3d0e8563.png",
   },
   {
-    num: "06.",
-    title: "M&M’s Explosion",
-    detail:
-      "Chocolate cremoso com confeitos coloridos M&M’s, ideal para criar uma pizza divertida e visualmente atrativa.",
-    toneClass: "tasting-tone-caramel",
+    code: "Receita 004",
+    title: "Prestígio Recheado",
+    image: "/assets/aistudio/Imagem_do_ChatGPT_27_de_nov._de_2026__19_56_07-4_a7787d69.png",
   },
   {
-    num: "07.",
-    title: "Snickers Gourmet",
-    detail: "Chocolate ao leite, caramelo cremoso, amendoim crocante e pedaços de Snickers.",
-    toneClass: "tasting-tone-chocolate",
+    code: "Receita 005",
+    title: "Doce de Leite Gourmet",
+    image: "/assets/aistudio/Imagem_do_ChatGPT_27_de_nov._de_2026__19_56_08-5_2b7fd3e6.png",
   },
   {
-    num: "08.",
-    title: "Twix Caramel",
-    detail:
-      "Chocolate cremoso, caramelo e pedaços crocantes de Twix para uma combinação especial de texturas.",
-    toneClass: "tasting-tone-caramel",
+    code: "Receita 006",
+    title: "Chocolate ao Leite Trufado",
+    image: "/assets/aistudio/Imagem_do_ChatGPT_27_de_nov._de_2026__19_56_09-6_fe645906.png",
   },
   {
-    num: "09.",
-    title: "Sonho de Valsa Trufado",
-    detail:
-      "Creme de chocolate, recheio inspirado no bombom e pedaços generosos de Sonho de Valsa.",
-    toneClass: "tasting-tone-cocoa",
+    code: "Receita 007",
+    title: "Chocolate Branco Cremoso",
+    image: "/assets/aistudio/Imagem_do_ChatGPT_27_de_nov._de_2026__19_56_10-7_594d9719.png",
   },
   {
-    num: "10.",
-    title: "Ouro Branco Supreme",
-    detail:
-      "Chocolate branco cremoso, pedaços de Ouro Branco e finalização com raspas de chocolate.",
-    toneClass: "tasting-tone-berry",
+    code: "Receita 008",
+    title: "Brigadeiro Meio Amargo",
+    image: "/assets/aistudio/Imagem_do_ChatGPT_27_de_nov._de_2026__19_56_10-8_9d6e5d1e.png",
+  },
+  {
+    code: "Receita 009",
+    title: "Casadinho de Brigadeiros",
+    image: "/assets/aistudio/Imagem_do_ChatGPT_27_de_nov._de_2026__19_56_11-9_bd0d751d.png",
+  },
+  {
+    code: "Receita 010",
+    title: "Morango com Ninho",
+    image: "/assets/aistudio/Imagem_do_ChatGPT_27_de_nov._de_2026__19_56_12-10_3c5bc149.png",
   },
 ];
 
@@ -225,9 +234,9 @@ const sheetElements = [
     text: "Entenda como distribuir os ingredientes, organizar as camadas e montar cada pizza.",
   },
   {
-    icon: Flame,
-    title: "Temperatura e tempo de forno",
-    text: "Consulte as orientações de forneamento e os momentos adequados para adicionar ingredientes e coberturas.",
+    icon: Clock3,
+    title: "Preparo prático sem forno",
+    text: "Orientações claras para preparar e finalizar suas pizzas direto na cozinha de casa, sem precisar de forno.",
   },
   {
     icon: Layers,
@@ -283,49 +292,57 @@ const materialPreviews = [
     code: "FICHA 001",
     title: "Ficha de Produção — Kinder Bueno Gourmet",
     detail: "Creme de chocolate e avelã com pedaços crocantes de Kinder Bueno.",
-    tags: ["Massa pré-assada", "Creme branco & avelã", "Finalização fria"],
+    tags: ["Base prática sem forno", "Creme branco & avelã", "Finalização fria"],
+    image: fichaKinderMockupImg,
   },
   {
     code: "FICHA 002",
     title: "Ficha de Produção — Ferrero Rocher Gourmet",
     detail: "Combinação de chocolate, creme de avelã, bombons e crocância.",
     tags: ["Ganache ao leite", "Avelã triturada", "Bombons inteiros"],
+    image: fichaFerreroMockupImg,
   },
   {
     code: "FICHA 003",
     title: "Ficha de Produção — Oreo Supreme",
     detail: "Chocolate branco cremoso com pedaços generosos de biscoito.",
     tags: ["Base cremosa", "Oreo em pedaços", "Borda crocante"],
+    image: fichaOreoMockupImg,
   },
   {
     code: "FICHA 004",
     title: "Ficha de Produção — Nutella com Morango",
     detail: "Creme de avelã combinado com morangos frescos.",
-    tags: ["Creme de avelã", "Morangos selecionados", "Pós-forno"],
+    tags: ["Creme de avelã", "Morangos selecionados", "Finalização fresca"],
+    image: fichaNutellaMorangoMockupImg,
   },
   {
     code: "FICHA 005",
     title: "Ficha de Produção — KitKat Crocante",
     detail: "Chocolate ao leite com pedaços de wafer crocante.",
     tags: ["Chocolate ao leite", "Wafer crocante", "Fios gourmet"],
+    image: fichaKitKatMockupImg,
   },
   {
     code: "FICHA 006",
     title: "Ficha de Produção — M&M’s Explosion",
     detail: "Uma combinação colorida de chocolate e confeitos.",
     tags: ["Brigadeiro cremoso", "Confeitos M&M’s", "Apelo visual"],
+    image: fichaMmsMockupImg,
   },
   {
     code: "CATÁLOGO",
     title: "Modelo de Cardápio Comercial",
     detail: "Estrutura organizada por categorias para apresentar sabores, tamanhos e preços.",
     tags: ["Tamanhos e combos", "Descrições comerciais", "Delivery & WhatsApp"],
+    image: catalogoCardapioMockupImg,
   },
   {
     code: "GESTÃO",
     title: "Guia de Organização da Produção",
     detail: "Planejamento de massas, ingredientes, coberturas, estoque e pedidos.",
-    tags: ["Lotes de massa", "Separar insumos", "Controle diário"],
+    tags: ["Lotes de base", "Separar insumos", "Controle diário"],
+    image: gestaoProducaoMockupImg,
   },
 ];
 
@@ -343,7 +360,7 @@ const mainDeliverables = [
   "Técnicas de montagem.",
   "Finalizações gourmet.",
   "Ingredientes e quantidades.",
-  "Orientações de forneamento.",
+  "Preparo prático sem precisar de forno.",
   "Rendimento por produção.",
   "Orientações de conservação.",
   "Modelo básico de cardápio comercial.",
@@ -353,6 +370,7 @@ const mainDeliverables = [
 const bonusCards = [
   {
     icon: Calendar,
+    image: bonus01MockupImg,
     badge: "BÔNUS 01",
     title: "PLANO DE PRODUÇÃO DOS PRIMEIROS 30 DIAS",
     text: "Um planejamento prático para organizar seus primeiros sabores, ingredientes, testes e lotes de produção.",
@@ -367,6 +385,7 @@ const bonusCards = [
   },
   {
     icon: Calculator,
+    image: bonus02MockupImg,
     badge: "BÔNUS 02",
     title: "GUIA DE PRECIFICAÇÃO E LUCRO DAS PIZZAS DOCES",
     text: "Aprenda a calcular seus custos de produção e definir preços considerando ingredientes, chocolates, embalagens, despesas e margem desejada.",
@@ -382,6 +401,7 @@ const bonusCards = [
   },
   {
     icon: Sparkles,
+    image: bonus03MockupImg,
     badge: "BÔNUS 03",
     title: "50 CREMES, RECHEIOS E COBERTURAS PREMIUM",
     text: "Amplie suas possibilidades com cremes especiais, brigadeiros gourmet, ganaches e coberturas para personalizar suas pizzas.",
@@ -397,6 +417,7 @@ const bonusCards = [
   },
   {
     icon: Package,
+    image: bonus04MockupImg,
     badge: "BÔNUS 04",
     title: "EMBALAGENS E APRESENTAÇÃO QUE DESPERTAM DESEJO",
     text: "Aprenda a valorizar suas pizzas doces com caixas de presente, visores transparentes, faixas, etiquetas e apresentações que despertam desejo antes mesmo de abrir a caixa.",
@@ -412,6 +433,7 @@ const bonusCards = [
   },
   {
     icon: BookmarkCheck,
+    image: bonus05MockupImg,
     badge: "BÔNUS 05",
     title: "CARDÁPIOS COMERCIAIS PRONTOS PARA PERSONALIZAR",
     text: "Receba modelos variados de cardápios comerciais para organizar seus sabores, inserir preços e apresentar seus produtos aos clientes.",
@@ -426,6 +448,7 @@ const bonusCards = [
   },
   {
     icon: Megaphone,
+    image: bonus06MockupImg,
     badge: "BÔNUS 06",
     title: "CLIENTES PARA SUAS PIZZAS DOCES",
     text: "Aprenda estratégias práticas para divulgar suas pizzas gourmet e buscar novos clientes.",
@@ -473,7 +496,8 @@ const galleryPhotos = [
   {
     image: kinderPizzaImg,
     title: "Pizza Kinder Bueno Gourmet",
-    detail: "Creme branco e avelã com pedaços de chocolate na caixa de presente com visor transparente.",
+    detail:
+      "Creme branco e avelã com pedaços de chocolate na caixa de presente com visor transparente.",
   },
   {
     image: ferreroPizzaImg,
@@ -509,7 +533,7 @@ const essentialPlanItems = [
   "Cremes, recheios e coberturas.",
   "Montagem passo a passo.",
   "Técnicas de finalização.",
-  "Orientações de forneamento.",
+  "Preparo prático sem precisar de forno.",
   "Rendimento por produção.",
   "Conservação e armazenamento.",
   "Modelo básico de cardápio comercial.",
@@ -553,8 +577,8 @@ const faqs: Array<[string, string]> = [
     "Sim, desde que você possua os utensílios necessários e siga as boas práticas de manipulação e as normas aplicáveis à comercialização de alimentos.",
   ],
   [
-    "4. Preciso comprar equipamentos profissionais?",
-    "Não necessariamente. Você pode começar com utensílios básicos e um forno doméstico compatível com as receitas, adaptando sua produção conforme a necessidade.",
+    "4. Preciso comprar equipamentos profissionais ou ter forno?",
+    "Não. Você não precisa de forno nem de equipamentos profissionais. É possível produzir todas as receitas na sua cozinha usando utensílios simples do dia a dia.",
   ],
   [
     "5. Vou aprender receitas com chocolates famosos?",
@@ -635,6 +659,11 @@ function Pv3() {
   const plansRef = useRef<HTMLElement>(null);
   const [sticky, setSticky] = useState(false);
   const [legalModal, setLegalModal] = useState<LegalTopic | null>(null);
+  const [activeSheet, setActiveSheet] = useState<{
+    code: string;
+    title: string;
+    image: string;
+  } | null>(null);
 
   useEffect(() => {
     const win = window as Window & { pixelId?: string };
@@ -817,21 +846,41 @@ function Pv3() {
             ))}
           </div>
 
-          <div className="pizzabox-tasting-grid">
-            {showcaseFlavors.map((item) => (
-              <article className="tasting-card" key={item.title}>
-                <div className="tasting-card-head">
-                  <span className="tasting-num">SABOR {item.num}</span>
-                  <span className={`tasting-tone ${item.toneClass}`} aria-hidden="true">
-                    <Pizza size={14} />
-                  </span>
-                </div>
-                <h3>
-                  {item.num} {item.title}
-                </h3>
-                <p>{item.detail}</p>
-              </article>
-            ))}
+          <div
+            className="carousel-window pizzabox-sheets-carousel"
+            tabIndex={0}
+            aria-label="10 fichas de receitas reais do Módulo 01 do PizzaBox Gourmet"
+          >
+            <div className="recipe-track">
+              {[...recipeSheetSamples, ...recipeSheetSamples].map((sheet, i) => (
+                <figure
+                  className="recipe-card pizzabox-sheet-card"
+                  key={`${sheet.code}-${i}`}
+                  aria-hidden={i >= recipeSheetSamples.length}
+                >
+                  <button
+                    type="button"
+                    className="pizzabox-sheet-trigger"
+                    tabIndex={i >= recipeSheetSamples.length ? -1 : 0}
+                    onClick={() => setActiveSheet(sheet)}
+                    aria-label={`Ampliar ficha ${sheet.code}: ${sheet.title}`}
+                  >
+                    <img
+                      src={sheet.image}
+                      alt={
+                        i >= recipeSheetSamples.length
+                          ? ""
+                          : `${sheet.code} — ${sheet.title} (PizzaBox Gourmet)`
+                      }
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                    />
+                    <figcaption>{sheet.title}</figcaption>
+                    <p>{sheet.code} · Toque para ampliar</p>
+                  </button>
+                </figure>
+              ))}
+            </div>
           </div>
 
           <div className="carousel-summary">
@@ -916,15 +965,18 @@ function Pv3() {
           <div className="container opportunity-grid">
             <div className="opportunity-media">
               <img
-                src={ovenOrdersImg}
-                alt="Pizzaiola caseira sorrindo ao lado do forno doméstico segurando pizza doce gourmet em caixa de presente com visor transparente e visualizando novo pedido pelo aplicativo de delivery"
+                src={kitchenOrdersImg}
+                alt="Empreendedora caseira sorrindo na própria cozinha segurando pizza doce gourmet em caixa de presente com visor transparente e visualizando novo pedido pelo aplicativo de delivery"
                 loading="lazy"
                 referrerPolicy="no-referrer"
               />
             </div>
             <div className="target-content">
               <p className="eyebrow">OPORTUNIDADE COMERCIAL EM CASA</p>
-              <h2>Seu forno pode ser o ponto de partida para uma nova fonte de renda!</h2>
+              <h2>
+                Sua cozinha pode ser o ponto de partida para uma nova fonte de renda — sem precisar
+                de forno!
+              </h2>
               <p className="deliverable-lead">
                 Imagine ter um cardápio repleto de pizzas doces gourmet, com chocolates famosos,
                 coberturas generosas e apresentações que despertam desejo antes mesmo da primeira
@@ -981,17 +1033,44 @@ function Pv3() {
 
         {/* 08 — PRÉVIA DO SISTEMA */}
         <section className="section carousel-section">
-          <div className="container">
-            <div className="section-heading">
-              <p className="eyebrow">PRÉVIA DO SISTEMA</p>
-              <h2>Veja como é o seu PizzaBox Gourmet por dentro!</h2>
-              <p>
-                Um catálogo visual, organizado e desenvolvido para facilitar sua rotina de produção.
-              </p>
-            </div>
-            <div className="material-gallery-grid" tabIndex={0}>
-              {materialPreviews.map((m) => (
-                <article className="ficha-sheet-card" key={m.title}>
+          <div className="section-heading container">
+            <p className="eyebrow">PRÉVIA DO SISTEMA</p>
+            <h2>Veja como é o seu PizzaBox Gourmet por dentro!</h2>
+            <p>
+              Um catálogo visual, organizado e desenvolvido para facilitar sua rotina de produção.
+            </p>
+          </div>
+          <div
+            className="carousel-window pizzabox-system-carousel"
+            tabIndex={0}
+            aria-label="Prévia em carrossel das fichas de produção, cardápio e guia de organização do PizzaBox Gourmet"
+          >
+            <div className="recipe-track">
+              {[...materialPreviews, ...materialPreviews].map((m, i) => (
+                <article
+                  className="pizzabox-system-card"
+                  key={`${m.code}-${i}`}
+                  aria-hidden={i >= materialPreviews.length}
+                >
+                  <button
+                    type="button"
+                    className="pizzabox-sheet-trigger"
+                    tabIndex={i >= materialPreviews.length ? -1 : 0}
+                    onClick={() => setActiveSheet({ code: m.code, title: m.title, image: m.image })}
+                    aria-label={`Ampliar mockup ${m.code}: ${m.title}`}
+                  >
+                    <img
+                      className="pizzabox-system-card-img"
+                      src={m.image}
+                      alt={
+                        i >= materialPreviews.length
+                          ? ""
+                          : `Mockup ilustrativo — ${m.title} (${m.code})`
+                      }
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                    />
+                  </button>
                   <div className="ficha-sheet-header">
                     <span className="ficha-sheet-code">{m.code} · PIZZABOX GOURMET</span>
                     <strong>{m.title}</strong>
@@ -1007,10 +1086,11 @@ function Pv3() {
                 </article>
               ))}
             </div>
-            <p className="example-note">
-              Prévia ilustrativa da organização visual das fichas e dos materiais.
-            </p>
           </div>
+          <p className="example-note">
+            Prévia ilustrativa da organização visual das fichas e dos materiais. Clique em qualquer
+            mockup para ampliar.
+          </p>
         </section>
 
         {/* 09 — CONTEÚDO COMPLETO DO ACESSO, 6 BÔNUS PRO E 4 FERRAMENTAS EXTRAS */}
@@ -1061,8 +1141,22 @@ function Pv3() {
             </div>
 
             <div className="deliverables-grid">
-              {bonusCards.map(({ icon: Icon, badge, title, text, benefits }) => (
+              {bonusCards.map(({ icon: Icon, image, badge, title, text, benefits }) => (
                 <article className="deliverable-card" key={badge}>
+                  <button
+                    type="button"
+                    className="pizzabox-sheet-trigger"
+                    onClick={() => setActiveSheet({ code: badge, title, image })}
+                    aria-label={`Ampliar mockup do ${badge}: ${title}`}
+                  >
+                    <img
+                      className="deliverable-mockup"
+                      src={image}
+                      alt={`Mockup ilustrativo do ${badge}: ${title}`}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                    />
+                  </button>
                   <div className="deliverable-card-top">
                     <span className="ficha-icon">
                       <Icon size={20} />
@@ -1343,7 +1437,9 @@ function Pv3() {
         {/* 15 — CTA FINAL */}
         <section className="pause-band">
           <Heart />
-          <h2>Seu próximo campeão de pedidos pode sair do seu próprio forno!</h2>
+          <h2>
+            Seu próximo campeão de pedidos pode sair da sua própria cozinha, sem precisar de forno!
+          </h2>
           <p>
             Você não precisa continuar oferecendo apenas os mesmos sabores de sempre. Com o{" "}
             <strong>PizzaBox Gourmet — Seu Novo Campeão de Pedidos</strong>, você terá mais de{" "}
@@ -1418,6 +1514,36 @@ function Pv3() {
             <button type="button" className="legal-modal-close" onClick={() => setLegalModal(null)}>
               Fechar
             </button>
+          </div>
+        </div>
+      )}
+
+      {activeSheet && (
+        <div
+          className="legal-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="sheet-lightbox-title"
+          onClick={() => setActiveSheet(null)}
+        >
+          <div className="pizzabox-sheet-lightbox" onClick={(e) => e.stopPropagation()}>
+            <img
+              src={activeSheet.image}
+              alt={`${activeSheet.code} — ${activeSheet.title}`}
+              referrerPolicy="no-referrer"
+            />
+            <div className="pizzabox-sheet-lightbox-bar">
+              <strong id="sheet-lightbox-title">
+                {activeSheet.code} — {activeSheet.title}
+              </strong>
+              <button
+                type="button"
+                className="legal-modal-close"
+                onClick={() => setActiveSheet(null)}
+              >
+                Fechar
+              </button>
+            </div>
           </div>
         </div>
       )}
