@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as Pv1RouteImport } from './routes/pv1'
+import { Route as Pv2RouteImport } from './routes/pv2'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +23,40 @@ const Pv1Route = Pv1RouteImport.update({
   path: '/pv1',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Pv2Route = Pv2RouteImport.update({
+  id: '/pv2',
+  path: '/pv2',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/pv1': typeof Pv1Route
+  '/pv2': typeof Pv2Route
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/pv1': typeof Pv1Route
+  '/pv2': typeof Pv2Route
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/pv1': typeof Pv1Route
+  '/pv2': typeof Pv2Route
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/pv1'
+  fullPaths: '/' | '/pv1' | '/pv2'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/pv1'
-  id: '__root__' | '/' | '/pv1'
+  to: '/' | '/pv1' | '/pv2'
+  id: '__root__' | '/' | '/pv1' | '/pv2'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   Pv1Route: typeof Pv1Route
+  Pv2Route: typeof Pv2Route
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +75,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Pv1RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pv2': {
+      id: '/pv2'
+      path: '/pv2'
+      fullPath: '/pv2'
+      preLoaderRoute: typeof Pv2RouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   Pv1Route: Pv1Route,
+  Pv2Route: Pv2Route,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
