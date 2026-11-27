@@ -51,7 +51,7 @@ import sheet04Oreo from "@/assets/images/cone_ficha_oreo_1795649914399.jpg";
 import sheet05Pistache from "@/assets/images/cone_ficha_pistache_1795649914512.jpg";
 import sheet06Pacoca from "@/assets/images/cone_ficha_pacoca_1795649914250.jpg";
 import sheetOrganizacao from "@/assets/images/cone_ficha_organizacao_1795650025177.jpg";
-import womanPrep from "@/assets/images/cone_mulher_preparo_1795650007044.jpg";
+import womanOrdersIfood from "@/assets/images/cone_pedidos_ifood_1795811569208.jpg";
 import bonus01Img from "@/assets/images/cone_bonus_plano30_1795649916526.jpg";
 import bonus02Img from "@/assets/images/cone_bonus_preco_1795650025359.jpg";
 import bonus03Img from "@/assets/images/cone_bonus_recheios_1795650027062.jpg";
@@ -846,8 +846,8 @@ function Pv2() {
           <div className="container opportunity-grid">
             <div className="opportunity-media">
               <img
-                src={womanPrep}
-                alt="Confeiteira sorrindo em sua cozinha doméstica enquanto preenche casquinhas crocantes para montar seu cardápio de cones trufados"
+                src={womanOrdersIfood}
+                alt="Confeiteira sorrindo em sua cozinha doméstica recebendo novo pedido de cones trufados gourmet pelo aplicativo iFood no celular ao lado de cones embalados e sacolas para entrega"
                 loading="lazy"
                 referrerPolicy="no-referrer"
               />
