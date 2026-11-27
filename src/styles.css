@@ -1471,3 +1471,645 @@ footer p {
     transition: none !important;
   }
 }
+
+/* ==========================================================================
+   PV2 — Cardápio Lucrativo de Cones Trufados (.theme-chocolatier)
+   Palette: #3D2118 Chocolate Intenso | #6B3E2B Marrom Chocolate |
+            #FFF5E7 Creme Baunilha | #C58A48 Caramelo Dourado |
+            #D94F6A Rosa Morango | #168544 Verde CTA
+   ========================================================================== */
+.theme-chocolatier {
+  --font-serif-display: "Playfair Display", Georgia, serif;
+  --font-clean-sans: "Plus Jakarta Sans", "Nunito", sans-serif;
+  --background: #fff5e7;
+  --foreground: #3d2118;
+  --primary: #168544;
+  --primary-hover: #126d37;
+  --primary-foreground: #ffffff;
+  --secondary: #6b3e2b;
+  --secondary-foreground: #fff5e7;
+  --card: #fffaf2;
+  --muted: #f5e6d3;
+  --muted-foreground: #5e3c2d;
+  --accent: #f8e9d2;
+  --border: #e4cbb0;
+  --caramel: #c58a48;
+  --strawberry: #d94f6a;
+  --purchase-shadow: 0 5px 0 #0d542a;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-clean-sans);
+  min-height: 100vh;
+}
+body:has(.theme-chocolatier) {
+  background: #fff5e7;
+  color: #3d2118;
+}
+.theme-chocolatier h1,
+.theme-chocolatier h2,
+.theme-chocolatier h3,
+.theme-chocolatier .plan h3,
+.theme-chocolatier .closing h3 {
+  font-family: var(--font-serif-display);
+  color: #3d2118;
+  text-wrap: balance;
+}
+.theme-chocolatier .eyebrow {
+  color: #6b3e2b;
+}
+.theme-chocolatier .hero {
+  padding: 38px 0 60px;
+}
+.theme-chocolatier .hero h1 {
+  font-size: clamp(2rem, 4vw, 3.15rem);
+  line-height: 1.18;
+  color: #3d2118;
+  max-width: 900px;
+}
+.theme-chocolatier .hero h1 .hl-berry {
+  color: #d94f6a;
+}
+.theme-chocolatier .hero h1 .hl-gold {
+  color: #6b3e2b;
+  background: rgba(197, 138, 72, 0.22);
+  border-radius: 6px;
+  padding: 0 8px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.theme-chocolatier .hero-subheadline {
+  max-width: 760px;
+  margin: 0 auto 24px;
+  font-size: 18px;
+  line-height: 1.55;
+  font-weight: 700;
+  color: #6b3e2b;
+}
+.theme-chocolatier .hero-image > img {
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid #e4cbb0;
+  box-shadow: 0 14px 36px rgba(61, 33, 24, 0.1);
+}
+.theme-chocolatier .hero-copy-stack {
+  max-width: 700px;
+  margin: 24px auto 18px;
+  display: grid;
+  gap: 12px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #3d2118;
+}
+.theme-chocolatier .hero-bullets svg,
+.theme-chocolatier .target-list svg,
+.theme-chocolatier .includes svg,
+.theme-chocolatier .deliverable-checklist svg,
+.theme-chocolatier .extras-numbered-list svg {
+  color: #168544;
+}
+@keyframes chocolatier-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow:
+      0 5px 0 #0d542a,
+      0 0 0 0 rgba(22, 133, 68, 0.42);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow:
+      0 5px 0 #0d542a,
+      0 0 0 12px rgba(22, 133, 68, 0);
+  }
+}
+.theme-chocolatier .purchase-button {
+  background: #168544;
+  color: #ffffff;
+  text-decoration: none;
+  box-shadow: 0 5px 0 #0d542a;
+  animation: chocolatier-pulse 2s ease-in-out infinite;
+  font-family: var(--font-clean-sans);
+  letter-spacing: 0.3px;
+}
+.theme-chocolatier .purchase-button:hover {
+  background: #126d37;
+  animation-play-state: paused;
+  transform: translateY(-1px);
+}
+.theme-chocolatier .pain-section {
+  background: #fffaf2;
+  border-block: 1px solid #e4cbb0;
+}
+.theme-chocolatier .pain-box {
+  max-width: 820px;
+  margin: 0 auto;
+  text-align: center;
+}
+.theme-chocolatier .pain-copy {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+  font-size: 16px;
+  line-height: 1.75;
+  color: #4b2d22;
+}
+.theme-chocolatier .pain-copy strong {
+  color: #3d2118;
+}
+.theme-chocolatier .tasting-subgrid {
+  max-width: 1080px;
+  margin: 34px auto 0;
+  padding-inline: 24px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.theme-chocolatier .tasting-card {
+  background: #fff5e7;
+  border: 1px solid #e4cbb0;
+  border-radius: 8px;
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.theme-chocolatier .tasting-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.theme-chocolatier .tasting-num {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #c58a48;
+}
+.theme-chocolatier .tasting-tone {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.theme-chocolatier .tasting-card h3 {
+  font-size: 17px;
+  line-height: 1.3;
+  color: #3d2118;
+}
+.theme-chocolatier .tasting-card p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #5e3c2d;
+}
+.theme-chocolatier .mechanism-section {
+  background: #3d2118;
+  color: #fff5e7;
+}
+.theme-chocolatier .mechanism-section .eyebrow {
+  color: #e6b479;
+}
+.theme-chocolatier .mechanism-section h2 {
+  color: #fff5e7;
+}
+.theme-chocolatier .mechanism-section .section-heading p {
+  color: #e7d5c3;
+}
+.theme-chocolatier .mechanism-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.theme-chocolatier .mechanism-card {
+  background: rgba(255, 245, 231, 0.06);
+  border: 1px solid rgba(197, 138, 72, 0.42);
+  border-radius: 10px;
+  padding: 26px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.theme-chocolatier .mechanism-step-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  color: #e6b479;
+  text-transform: uppercase;
+}
+.theme-chocolatier .mechanism-card h3 {
+  color: #fff5e7;
+  font-size: 19px;
+  line-height: 1.3;
+}
+.theme-chocolatier .mechanism-card p {
+  color: #e7d5c3;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.theme-chocolatier .mechanism-signature {
+  margin-top: 28px;
+  text-align: center;
+  font-family: var(--font-serif-display);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #e6b479;
+}
+.theme-chocolatier .fichas-grid-eight {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+.theme-chocolatier .ficha-card {
+  background: #fffaf2;
+  border: 1px solid #e4cbb0;
+}
+.theme-chocolatier .ficha-icon {
+  background: #f5e6d3;
+  color: #6b3e2b;
+}
+.theme-chocolatier .opportunity-section {
+  background: #fffaf2;
+  border-block: 1px solid #e4cbb0;
+}
+.theme-chocolatier .opportunity-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 40px;
+  align-items: center;
+}
+.theme-chocolatier .opportunity-media img {
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  border: 1px solid #e4cbb0;
+}
+.theme-chocolatier .opportunity-formats {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 16px;
+}
+.theme-chocolatier .opportunity-formats li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #3d2118;
+}
+.theme-chocolatier .opportunity-formats svg {
+  width: 15px;
+  height: 15px;
+  color: #168544;
+  flex-shrink: 0;
+}
+.theme-chocolatier .material-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+.theme-chocolatier .material-gallery-card {
+  margin: 0;
+  background: #fffaf2;
+  border: 1px solid #e4cbb0;
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+}
+.theme-chocolatier .material-gallery-card img {
+  aspect-ratio: 3 / 4;
+  border-radius: 5px;
+  border: 1px solid #e4cbb0;
+}
+.theme-chocolatier .material-gallery-card figcaption {
+  margin-top: 12px;
+  font-weight: 800;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #3d2118;
+}
+.theme-chocolatier .material-gallery-card p {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #5e3c2d;
+}
+.theme-chocolatier .deliverables-section {
+  background: #fffaf2;
+  border-block: 1px solid #e4cbb0;
+}
+.theme-chocolatier .deliverable-main-card,
+.theme-chocolatier .deliverable-card,
+.theme-chocolatier .deliverables-extras-card {
+  background: #fff5e7;
+  border-color: #e4cbb0;
+}
+.theme-chocolatier .deliverable-main-media img,
+.theme-chocolatier .deliverable-mockup,
+.theme-chocolatier .deliverables-extras-media img {
+  aspect-ratio: 4 / 3;
+  height: auto;
+  border: 1px solid #e4cbb0;
+}
+.theme-chocolatier .deliverable-tag {
+  background: #f5e6d3;
+  color: #6b3e2b;
+}
+.theme-chocolatier .bonus-tag {
+  background: #6b3e2b;
+  color: #fff5e7;
+}
+.theme-chocolatier .bonus-benefits {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid #e4cbb0;
+  display: grid;
+  gap: 6px;
+}
+.theme-chocolatier .bonus-benefits li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #4b2d22;
+}
+.theme-chocolatier .bonus-benefits svg {
+  width: 14px;
+  height: 14px;
+  color: #168544;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.theme-chocolatier .pause-band {
+  background: linear-gradient(135deg, #3d2118 0%, #6b3e2b 100%);
+  color: #fff5e7;
+}
+.theme-chocolatier .pause-band h2 {
+  color: #fff5e7;
+}
+.theme-chocolatier .pause-band p {
+  color: #f3e2cf;
+}
+.theme-chocolatier .objection-band {
+  background: #fff5e7;
+  padding: 58px 0;
+}
+.theme-chocolatier .objection-card {
+  max-width: 820px;
+  margin: 0 auto;
+  background: #fffaf2;
+  border: 1px solid #c58a48;
+  border-radius: 10px;
+  padding: 36px 32px;
+  text-align: center;
+}
+.theme-chocolatier .objection-card h2 {
+  font-size: 28px;
+  line-height: 1.3;
+  margin-top: 10px;
+}
+.theme-chocolatier .objection-card p {
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #4b2d22;
+}
+.theme-chocolatier .offer-section {
+  background: #fffaf2;
+  border-block: 1px solid #e4cbb0;
+}
+.theme-chocolatier .plan {
+  background: #fff5e7;
+  border-color: #e4cbb0;
+}
+.theme-chocolatier .plan.complete {
+  border: 2px solid #c58a48;
+  background: #fffaf2;
+  box-shadow: 0 16px 38px rgba(61, 33, 24, 0.1);
+}
+.theme-chocolatier .plan-badge {
+  background: #f5e6d3;
+  color: #6b3e2b;
+}
+.theme-chocolatier .complete .plan-badge {
+  background: #3d2118;
+  color: #fff5e7;
+}
+.theme-chocolatier .plan-highlight-tag {
+  background: #d94f6a;
+  color: #ffffff;
+}
+.theme-chocolatier .plan-image-portrait {
+  aspect-ratio: 3 / 4;
+  height: auto;
+}
+.theme-chocolatier .price {
+  color: #3d2118;
+  font-family: var(--font-serif-display);
+  font-variant-numeric: tabular-nums;
+}
+.theme-chocolatier .plan.complete .price {
+  color: #168544;
+}
+.theme-chocolatier .plan-upgrade-note {
+  background: rgba(197, 138, 72, 0.18);
+  color: #3d2118;
+  border: 1px solid rgba(197, 138, 72, 0.45);
+}
+.theme-chocolatier .assurance-icon {
+  border-color: #c58a48;
+  color: #6b3e2b;
+}
+.theme-chocolatier .closing-highlight {
+  font-family: var(--font-serif-display);
+  font-size: 18px;
+  font-weight: 800;
+  color: #6b3e2b;
+  letter-spacing: 1px;
+  margin-bottom: 18px;
+}
+.theme-chocolatier footer {
+  background: #3d2118;
+  color: #f3e2cf;
+  border-top: 1px solid #6b3e2b;
+}
+.theme-chocolatier footer .brand {
+  color: #fff5e7;
+}
+.theme-chocolatier footer .brand-icon {
+  background: #c58a48;
+  color: #3d2118;
+}
+.theme-chocolatier footer p {
+  color: #e7d5c3;
+}
+.theme-chocolatier .footer-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 16px;
+  margin-bottom: 10px;
+}
+.theme-chocolatier .footer-legal-links button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #e6b479;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.theme-chocolatier .footer-legal-links button:hover {
+  color: #fff5e7;
+}
+.theme-chocolatier .legal-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(61, 33, 24, 0.65);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.theme-chocolatier .legal-modal {
+  max-width: 520px;
+  width: 100%;
+  background: #fffaf2;
+  color: #3d2118;
+  border: 1px solid #c58a48;
+  border-radius: 10px;
+  padding: 26px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+.theme-chocolatier .legal-modal h3 {
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+.theme-chocolatier .legal-modal p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #4b2d22;
+}
+.theme-chocolatier .legal-modal-close {
+  margin-top: 18px;
+  background: #3d2118;
+  color: #fff5e7;
+  border: 0;
+  border-radius: 6px;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.theme-chocolatier .sticky-offer {
+  background: #fffaf2;
+  border-top: 1px solid #c58a48;
+}
+.theme-chocolatier .sticky-inner {
+  max-width: 780px;
+}
+@media (max-width: 900px) {
+  .theme-chocolatier .tasting-subgrid,
+  .theme-chocolatier .fichas-grid-eight,
+  .theme-chocolatier .material-gallery-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .theme-chocolatier .mechanism-grid,
+  .theme-chocolatier .opportunity-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .theme-chocolatier .hero h1 {
+    font-size: 28px;
+    line-height: 1.24;
+  }
+  .theme-chocolatier .hero-subheadline {
+    font-size: 15px;
+  }
+  .theme-chocolatier .tasting-subgrid,
+  .theme-chocolatier .fichas-grid-eight,
+  .theme-chocolatier .opportunity-formats {
+    grid-template-columns: 1fr;
+  }
+  .theme-chocolatier .material-gallery-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 14px;
+    padding-bottom: 8px;
+  }
+  .theme-chocolatier .material-gallery-card {
+    flex: 0 0 245px;
+    scroll-snap-align: start;
+  }
+  .theme-chocolatier .objection-card {
+    padding: 26px 20px;
+  }
+  .theme-chocolatier .footer-legal-links {
+    justify-content: center;
+  }
+  .theme-chocolatier .sticky-inner {
+    justify-content: center;
+  }
+  .theme-chocolatier .sticky-price {
+    display: none;
+  }
+  .theme-chocolatier .sticky-offer .purchase-button {
+    width: 100%;
+    min-height: 44px;
+    font-size: 12px;
+    padding: 10px 14px;
+  }
+}
+.theme-chocolatier .tasting-tone-chocolate {
+  background: #3d2118;
+  color: #fff5e7;
+}
+.theme-chocolatier .tasting-tone-cocoa {
+  background: #6b3e2b;
+  color: #fff5e7;
+}
+.theme-chocolatier .tasting-tone-caramel {
+  background: #c58a48;
+  color: #3d2118;
+}
+.theme-chocolatier .tasting-tone-berry {
+  background: #d94f6a;
+  color: #ffffff;
+}
+.theme-chocolatier .opportunity-cta {
+  margin-top: 22px;
+}
+.theme-chocolatier .target-audience-list {
+  text-align: left;
+}
+.theme-chocolatier .target-audience-note {
+  margin-top: 26px;
+  font-weight: 700;
+}
+.theme-chocolatier .deliverables-extras-spaced {
+  margin-top: 42px;
+}
+.theme-chocolatier .pause-band .closing-highlight {
+  color: #e6b479;
+  margin-top: 0;
+}
+.theme-chocolatier .pause-band .micro {
+  color: #f3e2cf;
+  margin-top: 14px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-chocolatier .purchase-button {
+    animation: none;
+  }
+}

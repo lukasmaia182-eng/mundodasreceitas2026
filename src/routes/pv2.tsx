@@ -6,10 +6,11 @@ import {
   BookOpen,
   Calculator,
   Calendar,
+  Camera,
   Check,
   ChefHat,
   ClipboardList,
-  Clock3,
+  Compass,
   Cookie,
   Gift,
   Heart,
@@ -20,6 +21,7 @@ import {
   ShieldCheck,
   Smartphone,
   Sparkles,
+  Store,
   ThermometerSnowflake,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -30,7 +32,12 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { conesOffer, formatPrice } from "@/lib/offer";
-import heroBannerImg from "@/assets/images/cone_hero_banner_1795649908305.jpg";
+import heroBannerImg from "@/assets/images/cardapio_hero_mockup_1795809845566.jpg";
+import mainGuideMockup from "@/assets/images/cardapio_produto_principal_1795809846212.jpg";
+import basicPlanImg from "@/assets/images/cardapio_essencial_mockup_1795809847208.jpg";
+import completePlanImg from "@/assets/images/cardapio_pro_mockup_1795809847217.jpg";
+import commercialMenuImg from "@/assets/images/cardapio_modelo_comercial_1795809847903.jpg";
+import inspirationsCollageImg from "@/assets/images/cardapio_inspiracoes_ptbr_1795809848749.jpg";
 import flavor01Photo from "@/assets/images/cone_ninho_avela_1795649908812.jpg";
 import flavor02Photo from "@/assets/images/cone_morango_trufado_1795649910146.jpg";
 import flavor03Photo from "@/assets/images/cone_kinder_bueno_1795649909646.jpg";
@@ -45,7 +52,6 @@ import sheet05Pistache from "@/assets/images/cone_ficha_pistache_1795649914512.j
 import sheet06Pacoca from "@/assets/images/cone_ficha_pacoca_1795649914250.jpg";
 import sheetOrganizacao from "@/assets/images/cone_ficha_organizacao_1795650025177.jpg";
 import womanPrep from "@/assets/images/cone_mulher_preparo_1795650007044.jpg";
-import mainGuideMockup from "@/assets/images/cone_deliverable_main_1795650024992.jpg";
 import bonus01Img from "@/assets/images/cone_bonus_plano30_1795649916526.jpg";
 import bonus02Img from "@/assets/images/cone_bonus_preco_1795650025359.jpg";
 import bonus03Img from "@/assets/images/cone_bonus_recheios_1795650027062.jpg";
@@ -53,50 +59,54 @@ import bonus04Img from "@/assets/images/cone_bonus_embalagens_1795650025360.jpg"
 import bonus05Img from "@/assets/images/cone_bonus_cardapio_1795650027545.jpg";
 import bonus06Img from "@/assets/images/cone_bonus_clientes_1795650026899.jpg";
 import extrasImg from "@/assets/images/cone_extras_kit_1795650028373.jpg";
-import step01Img from "@/assets/images/cone_passo_escolher_1795650099386.jpg";
-import step02Img from "@/assets/images/cone_passo_rechear_1795650098871.jpg";
-import step03Img from "@/assets/images/cone_passo_embalar_1795650100242.jpg";
-import inspirationsCollageImg from "@/assets/images/cone_inspiracoes_collage_1795650066680.jpg";
-import basicPlanImg from "@/assets/images/cone_plano_basico_1795650028238.jpg";
-import completePlanImg from "@/assets/images/cone_plano_completo_1795650006711.jpg";
 
 export const Route = createFileRoute("/pv2")({
   head: () => ({
     meta: [
       {
-        title: "+100 Receitas Ilustradas de Cones Trufados Recheados | Para Fazer e Vender",
+        title: "Cardápio Campeão de Pedidos — +100 Sabores de Cones Trufados",
       },
       {
         name: "description",
         content:
-          "Aprenda a preparar cones trufados recheados com casquinhas crocantes e recheios supercremosos. Guia Básico R$19,90 e Kit Completo R$29,90.",
+          "Descubra mais de 100 sabores gourmet de cones trufados com o Método Cardápio Magnético 4D para diferenciar sua loja de delivery, criar combos atrativos e montar seu cardápio.",
       },
       {
         property: "og:title",
-        content: "+100 Receitas Ilustradas de Cones Trufados Recheados | Para Fazer e Vender",
+        content: "Cardápio Campeão de Pedidos — +100 Sabores de Cones Trufados",
       },
       {
         property: "og:description",
         content:
-          "Aprenda a preparar cones trufados recheados com casquinhas crocantes e recheios supercremosos. Guia Básico R$19,90 e Kit Completo R$29,90.",
+          "Descubra mais de 100 sabores gourmet de cones trufados com o Método Cardápio Magnético 4D para diferenciar sua loja de delivery, criar combos atrativos e montar seu cardápio.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       {
         name: "twitter:title",
-        content: "+100 Receitas Ilustradas de Cones Trufados Recheados | Para Fazer e Vender",
+        content: "Cardápio Campeão de Pedidos — +100 Sabores de Cones Trufados",
       },
       {
         name: "twitter:description",
         content:
-          "Aprenda a preparar cones trufados recheados com casquinhas crocantes e recheios supercremosos. Guia Básico R$19,90 e Kit Completo R$29,90.",
+          "Descubra mais de 100 sabores gourmet de cones trufados com o Método Cardápio Magnético 4D para diferenciar sua loja de delivery, criar combos atrativos e montar seu cardápio.",
       },
     ],
   }),
   component: Pv2,
 });
 
-const flavors = [
+const heroBenefits = [
+  "+100 sabores gourmet para diferenciar sua loja.",
+  "Fichas visuais de produção passo a passo.",
+  "Recheios supercremosos que despertam desejo.",
+  "Combinações premium para valorizar seus produtos.",
+  "Estratégias de combos para aumentar o valor dos pedidos.",
+  "Cardápio pensado para vendas no delivery.",
+  "Produza na sua própria cozinha, mesmo começando do zero.",
+];
+
+const featuredFlavors = [
   {
     image: flavor01Photo,
     deliverable: sheet01Ninho,
@@ -108,124 +118,206 @@ const flavors = [
     image: flavor02Photo,
     deliverable: sheet02Morango,
     title: "02. Morango Trufado",
-    detail:
-      "Uma combinação irresistível de creme de morango, brigadeiro branco e cobertura de chocolate.",
+    detail: "Creme de morango combinado com brigadeiro branco e cobertura de chocolate.",
   },
   {
     image: flavor03Photo,
     deliverable: sheet03Kinder,
     title: "03. Kinder Bueno Gourmet",
-    detail: "Cone recheado com creme de avelã, chocolate ao leite e pedaços crocantes de wafer.",
+    detail: "Creme de avelã, chocolate ao leite e pedaços crocantes de wafer.",
   },
   {
     image: flavor04Photo,
     deliverable: sheet04Oreo,
     title: "04. Oreo com Chocolate Branco",
-    detail:
-      "Recheio supercremoso de chocolate branco com pedaços de biscoito Oreo e finalização crocante.",
+    detail: "Recheio cremoso de chocolate branco com pedaços de biscoito e finalização crocante.",
   },
   {
     image: flavor05Photo,
     deliverable: sheet05Pistache,
     title: "05. Pistache Gourmet",
-    detail:
-      "Creme de pistache, casquinha banhada em chocolate branco e finalização com pistaches triturados.",
+    detail: "Recheio cremoso de pistache com chocolate branco e pistaches triturados.",
   },
   {
     image: flavor06Photo,
     deliverable: sheet06Pacoca,
     title: "06. Doce de Leite com Paçoca",
-    detail:
-      "Recheio generoso de doce de leite cremoso combinado com paçoca e cobertura de chocolate.",
+    detail: "Doce de leite cremoso, paçoca e uma deliciosa cobertura de chocolate.",
   },
+];
+
+const additionalFlavors = [
+  {
+    num: "07.",
+    title: "Brigadeiro Supremo",
+    detail: "Recheio de brigadeiro cremoso com cobertura de chocolate e granulado gourmet.",
+    toneClass: "tasting-tone-chocolate",
+  },
+  {
+    num: "08.",
+    title: "Prestígio Recheado",
+    detail: "Creme de coco combinado com uma generosa cobertura de chocolate.",
+    toneClass: "tasting-tone-cocoa",
+  },
+  {
+    num: "09.",
+    title: "Maracujá Trufado",
+    detail: "Recheio cremoso de maracujá com uma combinação equilibrada de chocolate.",
+    toneClass: "tasting-tone-caramel",
+  },
+  {
+    num: "10.",
+    title: "Caramelo com Chocolate",
+    detail: "Recheio de caramelo cremoso, chocolate e finalização gourmet.",
+    toneClass: "tasting-tone-berry",
+  },
+];
+
+const mechanismSteps = [
+  {
+    step: "ETAPA 01 — ESCOLHA SEUS PRODUTOS",
+    title: "01 — ESCOLHA SEUS PRODUTOS",
+    text: "Explore mais de 100 sabores gourmet e selecione quais cones deseja incluir no seu cardápio.",
+  },
+  {
+    step: "ETAPA 02 — PRODUZA",
+    title: "02 — SIGA AS FICHAS DE PRODUÇÃO",
+    text: "Consulte os ingredientes, quantidades, recheios, montagem e finalização de cada produto de maneira organizada e visual.",
+  },
+  {
+    step: "ETAPA 03 — VENDA",
+    title: "03 — MONTE SEU CARDÁPIO E COMECE A VENDER",
+    text: "Apresente suas opções aos clientes, divulgue seus produtos e organize suas encomendas.",
+  },
+];
+
+const sheetElements = [
+  {
+    icon: Camera,
+    title: "Fotografia do produto final",
+    text: "Visualize a aparência, as camadas e a apresentação de cada cone.",
+  },
+  {
+    icon: ClipboardList,
+    title: "Ingredientes e quantidades",
+    text: "Saiba quais ingredientes separar antes de começar a produção.",
+  },
+  {
+    icon: Cookie,
+    title: "Preparo das casquinhas",
+    text: "Aprenda técnicas de banho e blindagem para ajudar a preservar a crocância.",
+  },
+  {
+    icon: Sparkles,
+    title: "Preparo dos recheios",
+    text: "Consulte as orientações para preparar cremes, trufas e combinações gourmet.",
+  },
+  {
+    icon: ChefHat,
+    title: "Montagem ilustrada",
+    text: "Entenda como preencher as casquinhas, organizar as camadas e finalizar cada produto.",
+  },
+  {
+    icon: Layers,
+    title: "Coberturas e finalizações",
+    text: "Descubra diferentes combinações de chocolates, confeitos e ingredientes especiais.",
+  },
+  {
+    icon: ListChecks,
+    title: "Rendimento por produção",
+    text: "Organize seus lotes e planeje as quantidades que deseja preparar.",
+  },
+  {
+    icon: ThermometerSnowflake,
+    title: "Conservação e armazenamento",
+    text: "Consulte orientações de higiene, embalagem e conservação adequadas aos ingredientes utilizados.",
+  },
+];
+
+const salesFormats = [
+  "Cones vendidos individualmente.",
+  "Kits de sabores variados.",
+  "Encomendas para festas.",
+  "Caixas presenteáveis.",
+  "Lembrancinhas personalizadas.",
+  "Pedidos pelo WhatsApp.",
+  "Divulgação pelo Instagram.",
+  "Combos para datas comemorativas.",
+];
+
+const targetAudience = [
+  "Deseja começar a vender doces em casa.",
+  "Nunca produziu cones trufados antes.",
+  "Precisa complementar sua renda.",
+  "Quer montar um cardápio sem desenvolver sabores do zero.",
+  "Já vende doces e deseja ampliar suas opções.",
+  "Procura produtos gourmet para trabalhar por encomenda.",
+  "Quer aprender técnicas de recheio e montagem.",
+  "Deseja organizar melhor sua produção.",
+  "Quer oferecer produtos com aparência profissional.",
+  "Busca uma atividade que possa realizar na própria cozinha.",
+  "Deseja ter mais flexibilidade na sua rotina.",
 ];
 
 const materialPreviews = [
   {
     image: sheet01Ninho,
-    title: "Receita 001 — Cone Trufado de Ninho com Creme de Avelã",
-    detail: "Casquinha blindada no chocolate, creme de Ninho e camada generosa de avelã",
+    title: "Ficha de Produção 001 — Ninho com Creme de Avelã",
+    detail: "Casquinha blindada no chocolate, creme de Ninho e camada de avelã",
   },
   {
     image: sheet02Morango,
-    title: "Receita 002 — Cone Trufado de Morango",
-    detail: "Creme suave de morango com brigadeiro branco e cobertura de chocolate",
+    title: "Ficha de Produção 002 — Morango Trufado",
+    detail: "Creme suave de morango com brigadeiro branco e cobertura",
   },
   {
     image: sheet03Kinder,
-    title: "Receita 003 — Cone Trufado de Kinder Bueno",
-    detail: "Creme de avelã com chocolate ao leite e pedaços crocantes de wafer",
+    title: "Ficha de Produção 003 — Kinder Bueno Gourmet",
+    detail: "Creme de avelã, chocolate ao leite e pedaços crocantes de wafer",
+  },
+  {
+    image: sheet04Oreo,
+    title: "Ficha de Produção 004 — Oreo com Chocolate Branco",
+    detail: "Recheio cremoso de chocolate branco com pedaços de biscoito",
+  },
+  {
+    image: sheet05Pistache,
+    title: "Ficha de Produção 005 — Pistache Gourmet",
+    detail: "Creme de pistache com chocolate branco e pistaches triturados",
+  },
+  {
+    image: sheet06Pacoca,
+    title: "Ficha de Produção 006 — Doce de Leite com Paçoca",
+    detail: "Doce de leite cremoso com paçoca e cobertura de chocolate",
+  },
+  {
+    image: commercialMenuImg,
+    title: "Modelo de cardápio comercial",
+    detail: "Estrutura organizada por categorias para apresentar sabores e preços",
   },
   {
     image: sheetOrganizacao,
-    title: "Guia de Organização — Produção e Ingredientes",
-    detail: "Lista de compras, higiene e controle simples por lote",
+    title: "Guia de organização da produção",
+    detail: "Planejamento de lotes, estoque e separação de ingredientes",
   },
 ];
 
-const recipeFeatures = [
-  {
-    icon: ClipboardList,
-    title: "Ingredientes e quantidades",
-    text: "Orientações organizadas para facilitar a separação dos ingredientes e o preparo de cada receita.",
-  },
-  {
-    icon: Cookie,
-    title: "Preparo das casquinhas",
-    text: "Aprenda a banhar e proteger a casquinha por dentro e por fora para manter a crocância por mais tempo.",
-  },
-  {
-    icon: Sparkles,
-    title: "Recheios supercremosos",
-    text: "Receitas e combinações equilibradas de trufas, mousses e cremes para deixar cada cone irresistível.",
-  },
-  {
-    icon: ChefHat,
-    title: "Montagem passo a passo",
-    text: "Veja como preencher em camadas, equilibrar o recheio e selar a base com acabamento limpo.",
-  },
-  {
-    icon: Layers,
-    title: "Coberturas e decoração",
-    text: "Sugestões de banhos de chocolate, confeitos, castanhas e toques gourmet que valorizam o visual.",
-  },
-  {
-    icon: ListChecks,
-    title: "Rendimento e organização",
-    text: "Informações de apoio para você planejar seus lotes com mais clareza e aproveitar melhor os ingredientes.",
-  },
-  {
-    icon: ThermometerSnowflake,
-    title: "Conservação e armazenamento",
-    text: "Dicas práticas para embalar, guardar e preservar a textura crocante e a cremosidade dos seus cones.",
-  },
-];
-
-const targetDesires = [
-  "Aprender a fazer cones trufados recheados mesmo começando do zero",
-  "Descobrir como banhar e blindar as casquinhas para mantê-las crocantes por mais tempo",
-  "Ter receitas ilustradas, organizadas e fáceis de consultar sempre que precisar",
-  "Preparar sobremesas gourmet especiais para surpreender a família e os amigos",
-  "Explorar recheios supercremosos, coberturas de chocolate e combinações irresistíveis",
-  "Montar um cardápio variado com sabores clássicos, trufados e especiais",
-  "Produzir em casa o ano inteiro sem depender apenas de épocas específicas",
-  "Caprichar nas embalagens e na apresentação visual de cada cone trufado",
-  "Aprender a calcular custos de ingredientes e definir preços com mais clareza",
-  "Conhecer formas práticas de divulgar seus cones para vizinhos, amigos e redes sociais",
-  "Transformar casquinhas crocantes em uma oportunidade real de renda extra em casa",
-];
-
-const mainProductItems = [
-  "+100 Receitas Ilustradas de Cones Trufados Recheados",
-  "Combinações clássicas, trufadas, frutadas e gourmet",
-  "Recheios supercremosos e equilibrados passo a passo",
-  "Orientações para banhar e manter casquinhas crocantes",
-  "Ideias de coberturas, confeitos e finalizações especiais",
-  "Passo a passo ilustrado e simples para iniciantes",
-  "Lista organizada de ingredientes e quantidades por receita",
-  "Sugestões de montagem e rendimento por produção",
-  "Dicas de conservação e armazenamento seguro",
-  "Material 100% digital para celular, tablet ou computador",
+const mainDeliverables = [
+  "+100 sabores gourmet.",
+  "Fichas ilustradas de produção.",
+  "Combinações clássicas.",
+  "Combinações trufadas.",
+  "Combinações frutadas.",
+  "Combinações premium.",
+  "Recheios supercremosos.",
+  "Técnicas de blindagem das casquinhas.",
+  "Coberturas e finalizações.",
+  "Ingredientes e quantidades.",
+  "Montagem passo a passo.",
+  "Rendimento por produção.",
+  "Orientações de conservação.",
+  "Modelo básico de cardápio comercial.",
+  "Material digital para celular, tablet e computador.",
 ];
 
 const bonusCards = [
@@ -233,157 +325,232 @@ const bonusCards = [
     icon: Calendar,
     image: bonus01Img,
     badge: "BÔNUS 01",
-    title: "Plano de Produção dos Primeiros 30 Dias de Cones Trufados",
-    text: "Um cronograma prático para organizar os sabores e dar os primeiros passos na produção.",
+    title: "PLANO DE PRODUÇÃO DOS PRIMEIROS 30 DIAS",
+    text: "Um planejamento prático para organizar seus primeiros sabores, ingredientes, testes e lotes de produção.",
+    benefits: [
+      "Organização dos primeiros dias.",
+      "Planejamento de compras.",
+      "Seleção dos sabores iniciais.",
+      "Organização dos testes.",
+      "Preparação dos primeiros lotes.",
+    ],
   },
   {
     icon: Calculator,
     image: bonus02Img,
     badge: "BÔNUS 02",
-    title: "Guia de Preço do Cone Trufado",
-    text: "Aprenda de forma simples como calcular seus ingredientes e definir preços com mais confiança.",
+    title: "GUIA DE PRECIFICAÇÃO E LUCRO DOS CONES TRUFADOS",
+    text: "Aprenda a calcular seus custos de produção e definir preços de venda considerando seus ingredientes, embalagens, despesas e margem desejada.",
+    benefits: [
+      "Custo por unidade.",
+      "Formação de preço.",
+      "Margem de contribuição.",
+      "Controle de despesas.",
+      "Organização financeira.",
+    ],
   },
   {
     icon: Sparkles,
     image: bonus03Img,
     badge: "BÔNUS 03",
-    title: "50 Recheios e Coberturas Premium",
-    text: "Receitas extras de recheios cremosos e banhos de chocolate para valorizar seus cones.",
+    title: "50 RECHEIOS E COBERTURAS PREMIUM",
+    text: "Amplie suas possibilidades com recheios especiais, cremes irresistíveis e coberturas gourmet para personalizar seus produtos.",
+    benefits: [
+      "Recheios cremosos.",
+      "Combinações especiais.",
+      "Coberturas de chocolate.",
+      "Finalizações diferenciadas.",
+      "Novas possibilidades de sabores.",
+    ],
   },
   {
     icon: Package,
     image: bonus04Img,
     badge: "BÔNUS 04",
-    title: "Embalagens e Apresentação dos Cones Trufados",
-    text: "Ideias simples de embalagens e cuidados visuais para deixar seus cones com aparência irresistível.",
+    title: "EMBALAGENS E APRESENTAÇÃO QUE DESPERTAM DESEJO",
+    text: "Aprenda a valorizar seus cones trufados utilizando embalagens, etiquetas e apresentações que transmitam cuidado e profissionalismo.",
+    benefits: [
+      "Embalagens individuais.",
+      "Kits presenteáveis.",
+      "Apresentações para encomendas.",
+      "Organização visual.",
+      "Ideias para datas comemorativas.",
+    ],
   },
   {
     icon: BookmarkCheck,
     image: bonus05Img,
     badge: "BÔNUS 05",
-    title: "Cardápio de Cones Trufados Pronto para Personalizar",
-    text: "Modelos de cardápio para organizar seus sabores e apresentar suas opções aos clientes.",
+    title: "CARDÁPIOS COMERCIAIS PRONTOS PARA PERSONALIZAR",
+    text: "Receba modelos completos e variados de cardápios comerciais para organizar seus sabores, inserir seus preços e apresentar seus produtos aos clientes.",
+    benefits: [
+      "Modelos variados de cardápio.",
+      "Organização por categorias.",
+      "Espaços para preços.",
+      "Apresentação dos sabores.",
+      "Divulgação comercial.",
+    ],
   },
   {
     icon: Megaphone,
     image: bonus06Img,
     badge: "BÔNUS 06",
-    title: "Como Conseguir Clientes para Seus Cones Trufados",
-    text: "Estratégias simples para divulgar seus cones para vizinhos, amigos, redes sociais e clientes próximos.",
+    title: "CLIENTES PARA SEUS CONES TRUFADOS",
+    text: "Aprenda estratégias práticas para divulgar seus produtos e buscar seus primeiros clientes.",
+    benefits: [
+      "Divulgação pelo WhatsApp.",
+      "Divulgação nas redes sociais.",
+      "Apresentação dos produtos.",
+      "Estratégias para encomendas.",
+      "Ideias de combos e promoções.",
+      "Incentivo à recompra.",
+    ],
   },
 ];
 
-const extrasItems = [
+const extraTools = [
   {
     code: "EXTRA 01",
-    title: "Lista de Compras para Produção",
-    detail: "Organize ingredientes, casquinhas e embalagens antes de ir às compras.",
+    title: "Lista de Compras Inteligente",
+    detail: "Organize os ingredientes, casquinhas, chocolates, recheios e embalagens necessários.",
   },
   {
     code: "EXTRA 02",
     title: "Ficha de Custos por Sabor",
-    detail: "Registre o gasto exato por receita e acompanhe o custo de cada cone.",
+    detail: "Registre os custos de cada produto para auxiliar na definição dos preços.",
   },
   {
     code: "EXTRA 03",
     title: "Checklist de Higiene e Organização",
-    detail: "Boas práticas diárias de bancada, utensílios e preparo seguro em casa.",
+    detail: "Consulte boas práticas de higiene, manipulação e organização da cozinha.",
   },
   {
     code: "EXTRA 04",
     title: "Controle de Produção e Estoque",
-    detail: "Acompanhe quantidades produzidas, sabores disponíveis e pedidos em aberto.",
+    detail: "Acompanhe os sabores produzidos, quantidades disponíveis e encomendas.",
   },
 ];
 
-const inspirationBullets = [
-  "Cones embalados individualmente com saquinhos transparentes, fitas e etiquetas artesanais",
-  "Caixas presenteáveis para kits com sabores variados e datas comemorativas",
-  "Combinações visuais com confeitos, castanhas e fios de chocolate que despertam desejo",
-  "Ideias de apresentação para vitrines, encomendas, festas e lembranças",
-  "Sugestões de fotos simples com celular para divulgar seu cardápio nas redes sociais",
-  "Padronização de tamanho, peso e acabamento para encantar já na primeira mordida",
+const inspirationHighlights = [
+  "Cones gourmet embalados individualmente.",
+  "Kits com quatro sabores diferentes.",
+  "Caixas presenteáveis.",
+  "Cones com etiquetas personalizadas.",
+  "Encomendas organizadas sobre uma bancada.",
+  "Catálogo de produtos exibido em um celular.",
+  "Cones cortados mostrando seus recheios.",
+  "Vitrine com diferentes opções de sabores.",
 ];
 
-const basicPlanItems = [
-  "+100 Receitas Ilustradas de Cones Trufados Recheados",
-  "Orientações para casquinhas crocantes e blindagem",
-  "Recheios supercremosos e combinações gourmet",
-  "Sugestões de coberturas e finalizações",
-  "Passo a passo ilustrado para iniciantes",
-  "Material digital para celular, tablet ou computador",
+const essentialPlanItems = [
+  "+100 sabores de cones trufados gourmet.",
+  "Fichas visuais de produção.",
+  "Ingredientes e quantidades.",
+  "Recheios e coberturas.",
+  "Técnicas de blindagem.",
+  "Montagem passo a passo.",
+  "Orientações de rendimento.",
+  "Conservação e armazenamento.",
+  "Modelo básico de cardápio comercial.",
+  "Acesso digital.",
 ];
 
-const completeBonusNames = [
-  "Plano de Produção dos Primeiros 30 Dias de Cones Trufados",
-  "Guia de Preço do Cone Trufado",
-  "50 Recheios e Coberturas Premium",
-  "Embalagens e Apresentação dos Cones Trufados",
-  "Cardápio de Cones Trufados Pronto para Personalizar",
-  "Como Conseguir Clientes para Seus Cones Trufados",
+const proPlanItems = [
+  "Todo o conteúdo do Cardápio Essencial.",
+  "+100 sabores gourmet.",
+  "Todas as fichas visuais de produção.",
+  "Modelo básico de cardápio comercial.",
+  "Plano de Produção dos Primeiros 30 Dias.",
+  "Guia de Precificação e Lucro.",
+  "50 Recheios e Coberturas Premium.",
+  "Guia de Embalagens e Apresentação.",
+  "Cardápios Comerciais Prontos para Personalizar.",
+  "Clientes para Seus Cones Trufados.",
+  "Lista de Compras Inteligente.",
+  "Ficha de Custos por Sabor.",
+  "Checklist de Higiene e Organização.",
+  "Controle de Produção e Estoque.",
 ];
 
 const faqs: Array<[string, string]> = [
   [
-    "1. Preciso ter experiência para fazer os cones trufados?",
-    "Não. O material foi organizado com explicações claras e passo a passo simples para ajudar desde quem nunca preparou um cone trufado em casa até quem já trabalha com doces e quer ampliar o cardápio.",
+    "1. Preciso ter experiência em confeitaria?",
+    "Não. As fichas foram organizadas para facilitar a consulta e orientar a produção, inclusive para iniciantes.",
   ],
   [
-    "2. Preciso de equipamentos caros para começar?",
-    "Não. Você pode iniciar com itens comuns que já tem na cozinha, como tigelas para derreter chocolate, espátula ou pincel culinário, colheres e sacos de confeitar simples.",
+    "2. O material é apenas um compilado culinário?",
+    "Não. O Cardápio Campeão de Pedidos reúne mais de 100 sabores gourmet organizados no Método Cardápio Magnético 4D com fichas visuais de produção, permitindo que você escolha os produtos que deseja preparar e monte seu próprio cardápio comercial.",
   ],
   [
-    "3. Como evitar que a casquinha murche ou fique mole?",
-    "No guia você aprende orientações práticas de preparo e blindagem da casquinha com chocolate, ajudando a proteger a textura crocante por mais tempo após o recheio.",
+    "3. Preciso comprar equipamentos caros?",
+    "O material foi pensado para a produção artesanal. Os utensílios necessários variam conforme o sabor e a técnica utilizada.",
   ],
   [
     "4. Os ingredientes são fáceis de encontrar?",
-    "Sim. As receitas usam ingredientes populares de supermercado e lojas de confeitaria, como chocolate, creme de leite, leite condensado, leite em pó, biscoitos, frutas e pastas saborizadas.",
+    "Grande parte dos ingredientes pode ser encontrada em supermercados e lojas de confeitaria. Alguns sabores premium podem exigir ingredientes específicos.",
   ],
   [
-    "5. Os cones trufados podem ser produzidos o ano inteiro?",
-    "Sim. Por não dependerem exclusivamente de uma estação quente, os cones trufados são uma excelente opção de doce para preparar, presentear e vender em qualquer época do ano.",
+    "5. Vou aprender a manter a casquinha crocante?",
+    "Sim. O material apresenta técnicas de banho e blindagem que ajudam a preservar a crocância das casquinhas.",
   ],
   [
-    "6. Vou conseguir vender os cones trufados?",
-    "O material reúne ideias de receitas, apresentação e divulgação para quem deseja produzir para vender. Os resultados de vendas dependem da sua dedicação, da execução das receitas, da divulgação e da demanda da sua região — não existe garantia de faturamento ou lucro.",
+    "6. Posso utilizar o cardápio para vender meus próprios cones?",
+    "Sim. O material foi desenvolvido para auxiliar na seleção de sabores, preparação dos produtos e organização de um cardápio comercial.",
   ],
   [
-    "7. O material ensina a calcular custos e preços?",
-    "Sim, no Kit Completo você recebe o Bônus 02 (Guia de Preço do Cone Trufado) e a Ficha de Custos por Sabor para calcular seus ingredientes e definir preços com mais clareza.",
+    "7. Vou aprender a calcular os preços?",
+    "O Cardápio Campeão PRO inclui um guia de precificação e fichas de custos para auxiliar nesse processo.",
   ],
   [
-    "8. Como vou receber o guia? É livro impresso?",
-    "É um material 100% digital (não há envio físico pelos Correios). Assim que o pagamento for confirmado, você recebe as instruções para acessar seu conteúdo diretamente no celular, tablet ou computador.",
+    "8. Qual é a diferença entre os planos?",
+    "O Cardápio Essencial inclui o produto principal e o modelo básico de cardápio. O Cardápio Campeão PRO inclui também os 6 bônus especiais e as 4 ferramentas extras.",
   ],
   [
-    "9. Qual é a diferença entre o Guia Básico e o Kit Completo?",
-    `O Guia Básico (${formatPrice(conesOffer.basic.price)}) entrega o material principal com +${conesOffer.recipeCount} receitas ilustradas de cones trufados recheados. Já o Kit Completo (${formatPrice(conesOffer.complete.price)}) inclui todo o Guia Básico e adiciona os ${conesOffer.complete.bonusCount} bônus especiais e os 4 materiais extras de planejamento, custos e higiene.`,
+    "9. Posso acessar pelo celular?",
+    "Sim. O material é digital e pode ser consultado pelo celular, tablet ou computador.",
+  ],
+  ["10. Preciso pagar mensalidade?", "Não. O pagamento é único."],
+  [
+    "11. Existe garantia de vendas ou lucro?",
+    "Não. Os resultados dependem da qualidade dos produtos, custos, preços, divulgação, demanda local e dedicação de cada pessoa.",
   ],
   [
-    "10. Serve para quem quer fazer apenas para a família?",
-    "Com certeza. Muitas pessoas usam as receitas para preparar sobremesas especiais em casa para filhos, familiares, festas e reuniões de fim de semana.",
-  ],
-  [
-    "11. Qual é a validade e conservação sugerida?",
-    "O guia traz orientações práticas de armazenamento e embalagem para preservar o frescor e a crocância conforme o tipo de recheio escolhido (como frutas frescas ou cremes trufados).",
-  ],
-  [
-    "12. Posso acessar pelo celular e o pagamento é único?",
-    "Sim, o acesso funciona no celular, tablet ou computador. Todos os valores são em reais brasileiros (BRL) com pagamento único, sem mensalidades ou cobranças recorrentes.",
+    "12. Qual é a validade dos cones trufados?",
+    "A conservação varia conforme os ingredientes, recheios, condições de higiene, embalagem e armazenamento. Não existe uma validade universal para todos os sabores.",
   ],
 ];
+
+type LegalTopic = "termos" | "privacidade" | "reembolso" | "suporte";
+
+const legalCopy: Record<LegalTopic, { title: string; body: string }> = {
+  termos: {
+    title: "Termos de Uso",
+    body: "O Cardápio Campeão de Pedidos — +100 Sabores de Cones Trufados é um material digital de uso individual destinado à consulta e apoio à produção artesanal. A aquisição concede acesso pessoal ao conteúdo contratado conforme o plano escolhido, não sendo autorizada a redistribuição ou revenda dos arquivos digitais.",
+  },
+  privacidade: {
+    title: "Política de Privacidade",
+    body: "Os dados informados durante o pedido são processados exclusivamente pela plataforma de checkout para confirmação da compra e entrega das instruções de acesso ao material digital, respeitando a legislação de proteção de dados vigente.",
+  },
+  reembolso: {
+    title: "Política de Reembolso",
+    body: "Eventuais solicitações de cancelamento ou reembolso seguem integralmente os prazos e regras exibidos na página oficial de pagamento da plataforma processadora antes da conclusão do pedido.",
+  },
+  suporte: {
+    title: "Contato e Suporte",
+    body: "Após a confirmação do pagamento, as instruções de acesso e os canais oficiais de atendimento ao cliente são enviados diretamente pela plataforma de entrega para auxiliar em qualquer dúvida sobre o acesso ao material digital.",
+  },
+};
 
 function Brand() {
   return (
     <div className="brand">
       <span className="brand-icon">
-        <Cookie size={20} />
+        <Store size={20} />
       </span>
       <span>
-        RECEITAS ILUSTRADAS DE
+        CARDÁPIO CAMPEÃO DE PEDIDOS
         <br />
-        CONES TRUFADOS RECHEADOS
+        CONES TRUFADOS
       </span>
     </div>
   );
@@ -392,6 +559,7 @@ function Brand() {
 function Pv2() {
   const plansRef = useRef<HTMLElement>(null);
   const [sticky, setSticky] = useState(false);
+  const [legalModal, setLegalModal] = useState<LegalTopic | null>(null);
 
   useEffect(() => {
     const win = window as Window & { pixelId?: string };
@@ -444,47 +612,46 @@ function Pv2() {
     });
 
   return (
-    <div className="theme-gelateria">
+    <div className="theme-chocolatier">
       <main>
+        {/* 07 — HERO SECTION */}
         <section className="hero container">
           <p className="eyebrow">
-            <Sparkles size={14} /> +{conesOffer.recipeCount} RECEITAS ILUSTRADAS DE CONES TRUFADOS
-            RECHEADOS
+            <Sparkles size={14} /> O DIFERENCIAL QUE FALTAVA NA SUA LOJA DE DOCES
           </p>
           <h1>
-            Acesse as +{conesOffer.recipeCount} Receitas Ilustradas de{" "}
-            <span className="hl-berry">Cones Trufados Recheados</span> e descubra como transformar
-            casquinhas crocantes em uma deliciosa oportunidade de{" "}
-            <span className="hl-pistache">renda extra</span>!
+            <span className="hl-berry">CARDÁPIO CAMPEÃO DE PEDIDOS</span> —{" "}
+            <span className="hl-gold">+{conesOffer.recipeCount} SABORES DE CONES TRUFADOS</span>
           </h1>
+          <p className="hero-subheadline">
+            Enquanto outras lojas disputam clientes pelo menor preço, destaque a sua com um cardápio
+            que desperta desejo!
+          </p>
           <div className="hero-image">
             <img
               src={heroBannerImg}
-              alt="Mockup do guia digital +100 Receitas Ilustradas de Cones Trufados Recheados em tablet, celular e ficha impressa rodeado por cones recheados gourmet"
+              alt="Sistema completo do Cardápio Campeão de Pedidos — +100 Sabores de Cones Trufados exibido em catálogo impresso, tablet, smartphone com ficha técnica e cones gourmet variados"
               fetchPriority="high"
               referrerPolicy="no-referrer"
             />
-            <span className="image-tag">
-              <Heart size={14} /> Torne o seu começo na venda de cones trufados mais fácil e rápido,
-              mesmo sem experiência, com receitas ilustradas passo a passo, recheios supercremosos e
-              combinações irresistíveis.
-            </span>
           </div>
-          <p className="hero-copy">
-            Descubra mais de {conesOffer.recipeCount} receitas ilustradas de cones trufados
-            recheados, com casquinhas crocantes, recheios generosos, coberturas de chocolate e
-            combinações gourmet para preparar em casa, mesmo que você nunca tenha feito um cone
-            trufado antes. Transforme ingredientes simples em sobremesas especiais para sua família
-            ou comece a vender e conquistar seus primeiros clientes.
-          </p>
+          <div className="hero-copy-stack">
+            <p>
+              Descubra mais de {conesOffer.recipeCount} sabores gourmet de cones trufados para
+              transformar sua loja de delivery em uma verdadeira vitrine de produtos irresistíveis,
+              aumentar seu diferencial competitivo e criar novas oportunidades de pedidos.
+            </p>
+            <p>
+              Com o Método Cardápio Magnético 4D, você não precisa inventar sabores do zero nem
+              oferecer sempre os mesmos produtos que seus concorrentes.
+            </p>
+            <p>
+              Tenha em mãos um catálogo completo de produção e comercialização para construir uma
+              loja mais atrativa e buscar melhores margens de lucro.
+            </p>
+          </div>
           <div className="hero-bullets">
-            {[
-              `Mais de ${conesOffer.recipeCount} receitas e combinações gourmet.`,
-              "Recheios supercremosos e coberturas irresistíveis.",
-              "Casquinhas crocantes banhadas em chocolate.",
-              "Possibilidade de produção em casa durante o ano inteiro.",
-              "Passo a passo simples para iniciantes.",
-            ].map((t) => (
+            {heroBenefits.map((t) => (
               <span key={t}>
                 <Check />
                 {t}
@@ -492,49 +659,93 @@ function Pv2() {
             ))}
           </div>
           <Button variant="purchase" size="purchase" onClick={showPlans}>
-            QUERO AS 100 RECEITAS DE CONES TRUFADOS
+            QUERO TURBINAR O CARDÁPIO DA MINHA LOJA
             <ArrowRight />
           </Button>
           <p className="micro">
-            <Smartphone size={13} /> Guia digital · Acesso a partir de{" "}
-            {formatPrice(conesOffer.basic.price)}
+            <Smartphone size={13} /> Acesso imediato a partir de{" "}
+            {formatPrice(conesOffer.basic.price)}. · Pagamento único • Material digital • Acesse
+            pelo celular.
           </p>
         </section>
 
+        {/* 08 — IDENTIFICAÇÃO COM A DOR */}
+        <section className="section pain-section">
+          <div className="container pain-box">
+            <p className="eyebrow">Por onde começar sem complicação</p>
+            <div className="section-heading">
+              <h2>Quer começar a vender doces, mas não sabe o que colocar no seu cardápio?</h2>
+            </div>
+            <div className="pain-copy">
+              <p>
+                Talvez você já tenha pensado em começar a vender doces para complementar sua renda,
+                mas acabou desistindo por não saber quais produtos preparar, quais sabores escolher
+                ou como organizar sua produção.
+              </p>
+              <p>
+                Pesquisar dezenas de preparos diferentes, testar combinações e descobrir as
+                quantidades certas pode tornar o começo muito mais complicado.
+              </p>
+              <p>
+                <strong>
+                  Foi pensando nisso que criamos o Cardápio Campeão de Pedidos — +
+                  {conesOffer.recipeCount} Sabores de Cones Trufados.
+                </strong>
+              </p>
+              <p>
+                Em vez de começar do zero, você terá mais de {conesOffer.recipeCount} possibilidades
+                de sabores organizadas em fichas visuais de produção, para escolher os produtos que
+                deseja preparar e montar seu próprio cardápio comercial.
+              </p>
+              <p>
+                Você escolhe seus sabores, segue as orientações e começa a construir sua própria
+                produção de cones gourmet.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* 09 — VITRINE DE SABORES */}
         <section className="section carousel-section">
           <div className="section-heading container">
-            <p className="eyebrow">Sabores que dão vontade de experimentar todos!</p>
-            <h2>Muito mais variedade para o seu cardápio!</h2>
+            <p className="eyebrow">Vitrine comercial do seu cardápio</p>
+            <h2>
+              Mais de {conesOffer.recipeCount} sabores para transformar seu cardápio em uma
+              verdadeira vitrine de desejos!
+            </h2>
             <p>
-              Imagine preparar cones trufados com recheios generosos, casquinhas crocantes,
-              chocolate delicioso e sabores que chamam atenção antes mesmo da primeira mordida.
-              Conheça algumas das combinações que inspiram este guia:
+              Descubra algumas das combinações gourmet que você poderá preparar com o seu Cardápio
+              Campeão de Pedidos.
             </p>
           </div>
           <div
             className="carousel-window"
             tabIndex={0}
-            aria-label="Sugestões de sabores de cones trufados recheados e fichas ilustradas do guia"
+            aria-label="Sabores de cones trufados gourmet e fichas visuais de produção do Cardápio Campeão de Pedidos"
           >
             <div className="recipe-track">
-              {[...flavors, ...flavors].map((r, i) => (
+              {[...featuredFlavors, ...featuredFlavors].map((r, i) => (
                 <figure
                   className="recipe-card recipe-pair-card"
                   key={`${r.title}-${i}`}
-                  aria-hidden={i >= flavors.length}
+                  aria-hidden={i >= featuredFlavors.length}
                 >
                   <div className="recipe-pair">
                     <img
                       className="recipe-pair-photo"
                       src={r.image}
-                      alt={i >= flavors.length ? "" : `Foto ilustrativa do sabor: ${r.title}`}
+                      alt={i >= featuredFlavors.length ? "" : `Fotografia do sabor ${r.title}`}
                       loading="lazy"
                       referrerPolicy="no-referrer"
                     />
                     <img
                       className="recipe-pair-sheet"
                       src={r.deliverable}
-                      alt={i >= flavors.length ? "" : `Ficha ilustrada da receita: ${r.title}`}
+                      alt={
+                        i >= featuredFlavors.length
+                          ? ""
+                          : `Ficha visual de produção do sabor ${r.title}`
+                      }
                       loading="lazy"
                       referrerPolicy="no-referrer"
                     />
@@ -545,32 +756,79 @@ function Pv2() {
               ))}
             </div>
           </div>
+
+          <div className="tasting-subgrid">
+            {additionalFlavors.map((item) => (
+              <article className="tasting-card" key={item.title}>
+                <div className="tasting-card-head">
+                  <span className="tasting-num">SABOR {item.num}</span>
+                  <span className={`tasting-tone ${item.toneClass}`} aria-hidden="true">
+                    <Cookie size={14} />
+                  </span>
+                </div>
+                <h3>
+                  {item.num} {item.title}
+                </h3>
+                <p>{item.detail}</p>
+              </article>
+            ))}
+          </div>
+
           <div className="carousel-summary">
-            <strong>E essas são apenas algumas das possibilidades!</strong>
+            <strong>
+              E esses são apenas 10 dos mais de {conesOffer.recipeCount} sabores que você encontrará
+              no seu Cardápio Campeão de Pedidos!
+            </strong>
             <p>
-              Com mais de {conesOffer.recipeCount} receitas, você terá diferentes opções para
-              experimentar, criar seu cardápio e surpreender seus clientes.
+              Você poderá escolher seus favoritos, criar combinações de produtos, montar kits e
+              renovar seu cardápio sempre que desejar.
             </p>
           </div>
-          <p className="example-note">Fotografias ilustrativas das sugestões de sabores.</p>
+          <div className="fichas-cta">
+            <Button variant="purchase" size="purchase" onClick={showPlans}>
+              QUERO ACESSAR OS +{conesOffer.recipeCount} SABORES
+              <ArrowRight />
+            </Button>
+          </div>
         </section>
 
+        {/* 10 — APRESENTAÇÃO DO MECANISMO ÚNICO */}
+        <section className="section mechanism-section">
+          <div className="container">
+            <div className="section-heading">
+              <p className="eyebrow">MÉTODO CARDÁPIO MAGNÉTICO 4D</p>
+              <h2>Esqueça os livros tradicionais. Conheça o Método Cardápio Magnético 4D!</h2>
+              <p>Um sistema simples que conecta escolha de sabores, produção e comercialização.</p>
+            </div>
+            <div className="mechanism-grid">
+              {mechanismSteps.map((m) => (
+                <article className="mechanism-card" key={m.title}>
+                  <span className="mechanism-step-label">{m.step}</span>
+                  <h3>{m.title}</h3>
+                  <p>{m.text}</p>
+                </article>
+              ))}
+            </div>
+            <p className="mechanism-signature">ESCOLHA → PRODUZA → VENDA</p>
+            <div className="fichas-cta">
+              <Button variant="purchase" size="purchase" onClick={showPlans}>
+                QUERO COMEÇAR MEU CARDÁPIO HOJE
+                <ArrowRight />
+              </Button>
+            </div>
+          </div>
+        </section>
+
+        {/* 11 — POR DENTRO DE CADA FICHA */}
         <section className="section fichas-section">
           <div className="container">
             <div className="section-heading">
-              <p className="eyebrow">Por dentro de cada receita</p>
-              <h2>
-                Tudo explicado, passo a passo e com fichas ilustradas, para você preparar seus cones
-                trufados com mais segurança.
-              </h2>
-              <p>
-                Chega de tentar adivinhar quantidades, procurar vídeos diferentes ou ficar na dúvida
-                sobre como preparar um recheio ou manter a casquinha crocante. Com o material, você
-                poderá consultar:
-              </p>
+              <p className="eyebrow">Organização passo a passo</p>
+              <h2>Cada sabor acompanha sua própria ficha visual de produção!</h2>
+              <p>Tudo organizado para você consultar durante a produção, sem complicações.</p>
             </div>
-            <div className="fichas-grid fichas-grid-seven">
-              {recipeFeatures.map(({ icon: Icon, title, text }) => (
+            <div className="fichas-grid-eight">
+              {sheetElements.map(({ icon: Icon, title, text }) => (
                 <article className="ficha-card" key={title}>
                   <span className="ficha-icon">
                     <Icon size={20} />
@@ -580,125 +838,116 @@ function Pv2() {
                 </article>
               ))}
             </div>
-            <div className="fichas-cta">
-              <Button variant="purchase" size="purchase" onClick={showPlans}>
-                QUERO AS 100 RECEITAS DE CONES TRUFADOS
-                <ArrowRight />
-              </Button>
-            </div>
           </div>
         </section>
 
-        <section className="urgency-section">
-          <div className="container">
-            <div className="urgency-box">
-              <p className="urgency-badge">
-                <Clock3 size={14} /> ACESSO IMEDIATO · PAGAMENTO ÚNICO
-              </p>
-              <h2>Comece a transformar casquinhas simples em cones trufados irresistíveis!</h2>
-              <p className="urgency-copy">
-                Acesse o guia digital por <strong>{formatPrice(conesOffer.basic.price)}</strong> no
-                Plano Básico ou garanta o Kit Completo com os{" "}
-                <strong>{conesOffer.complete.bonusCount} bônus especiais</strong> por apenas{" "}
-                <strong>{formatPrice(conesOffer.complete.price)}</strong>. Aprenda a preparar doces
-                gourmet com recheios generosos e apresentações que despertam desejo.
-              </p>
-              <Button variant="purchase" size="purchase" onClick={showPlans}>
-                QUERO AS 100 RECEITAS DE CONES TRUFADOS
-                <ArrowRight />
-              </Button>
-              <p className="micro">
-                <Smartphone size={13} /> Material digital · Acesso no celular, tablet ou computador.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section className="section target-section">
-          <div className="container target-grid">
-            <div className="target-media">
+        {/* 12 — SEÇÃO DE OPORTUNIDADE COMERCIAL */}
+        <section className="section opportunity-section">
+          <div className="container opportunity-grid">
+            <div className="opportunity-media">
               <img
                 src={womanPrep}
-                alt="Confeiteira artesanal sorrindo em sua cozinha enquanto recheia casquinhas crocantes com creme de chocolate gourmet"
+                alt="Confeiteira sorrindo em sua cozinha doméstica enquanto preenche casquinhas crocantes para montar seu cardápio de cones trufados"
                 loading="lazy"
                 referrerPolicy="no-referrer"
               />
             </div>
             <div className="target-content">
-              <p className="eyebrow">Para você começar com segurança</p>
-              <h2>Esse material é para você que deseja:</h2>
-              <ul className="target-list">
-                {targetDesires.map((item) => (
-                  <li key={item}>
+              <p className="eyebrow">Oportunidade comercial em casa</p>
+              <h2>Sua cozinha pode ser o ponto de partida para uma nova fonte de renda!</h2>
+              <p className="deliverable-lead">
+                Imagine ter um cardápio repleto de cones trufados com sabores irresistíveis,
+                recheios generosos e apresentações que despertam desejo antes mesmo da primeira
+                mordida.
+              </p>
+              <p className="deliverable-lead">
+                Você poderá oferecer seus produtos para amigos, familiares, vizinhos, colegas de
+                trabalho e clientes da sua região, trabalhando com diferentes formatos de
+                comercialização:
+              </p>
+              <ul className="opportunity-formats">
+                {salesFormats.map((format) => (
+                  <li key={format}>
                     <Check />
-                    <span>{item}</span>
+                    <span>{format}</span>
                   </li>
                 ))}
               </ul>
-              <Button variant="purchase" size="purchase" onClick={showPlans}>
-                QUERO AS 100 RECEITAS DE CONES TRUFADOS
-                <ArrowRight />
-              </Button>
+              <p className="deliverable-lead">
+                O Cardápio Campeão de Pedidos foi desenvolvido para ajudar você a organizar suas
+                possibilidades de produção e destacar sua loja.
+              </p>
+              <div className="opportunity-cta">
+                <Button variant="purchase" size="purchase" onClick={showPlans}>
+                  QUERO TURBINAR O CARDÁPIO DA MINHA LOJA
+                  <ArrowRight />
+                </Button>
+              </div>
             </div>
           </div>
         </section>
 
-        <section className="section material-carousel-section">
-          <div className="section-heading container">
-            <p className="eyebrow">Por dentro do material</p>
-            <h2>Veja como o material é por dentro</h2>
-            <p>Receitas organizadas para consultar sempre que precisar.</p>
+        {/* 13 — PARA QUEM É ESTE MATERIAL? */}
+        <section className="section fichas-section">
+          <div className="container pain-box">
+            <p className="eyebrow">Perfil ideal</p>
+            <div className="section-heading">
+              <h2>O Cardápio Campeão de Pedidos é para você que...</h2>
+            </div>
+            <ul className="social-proof-bullets target-audience-list">
+              {targetAudience.map((item) => (
+                <li key={item}>
+                  <Check />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="deliverable-lead target-audience-note">
+              Você não precisa dominar a confeitaria para começar a aprender. O material foi
+              organizado para facilitar a consulta e a produção, inclusive para iniciantes.
+            </p>
           </div>
-          <div
-            className="carousel-window"
-            tabIndex={0}
-            aria-label="Prévia ilustrativa das fichas de cones trufados e guia de organização"
-          >
-            <div className="recipe-track">
-              {[
-                ...materialPreviews,
-                ...materialPreviews,
-                ...materialPreviews,
-                ...materialPreviews,
-              ].map((m, i) => (
-                <figure
-                  className="recipe-card material-card"
-                  key={`${m.title}-${i}`}
-                  aria-hidden={i >= materialPreviews.length}
-                >
-                  <img
-                    src={m.image}
-                    alt={i >= materialPreviews.length ? "" : m.title}
-                    loading="lazy"
-                    referrerPolicy="no-referrer"
-                  />
+        </section>
+
+        {/* 14 — PRÉVIA DO MATERIAL */}
+        <section className="section carousel-section">
+          <div className="container">
+            <div className="section-heading">
+              <p className="eyebrow">Prévia do sistema</p>
+              <h2>Veja como é o seu Cardápio Campeão de Pedidos por dentro!</h2>
+              <p>
+                Um catálogo visual, organizado e desenvolvido para facilitar sua rotina de produção.
+              </p>
+            </div>
+            <div className="material-gallery-grid" tabIndex={0}>
+              {materialPreviews.map((m) => (
+                <figure className="material-gallery-card" key={m.title}>
+                  <img src={m.image} alt={m.title} loading="lazy" referrerPolicy="no-referrer" />
                   <figcaption>{m.title}</figcaption>
                   <p>{m.detail}</p>
                 </figure>
               ))}
             </div>
+            <p className="example-note">
+              Prévia ilustrativa da organização visual das fichas de produção, modelo de cardápio e
+              guia de organização.
+            </p>
           </div>
-          <p className="example-note">
-            Prévia ilustrativa. As fichas finais apresentam os ingredientes e procedimentos
-            correspondentes ao conteúdo entregue.
-          </p>
         </section>
 
+        {/* 15, 16, 17 — PRODUTO PRINCIPAL, 6 BÔNUS PRO E 4 FERRAMENTAS EXTRAS */}
         <section className="section deliverables-section">
           <div className="container">
             <div className="section-heading">
-              <p className="eyebrow">Conteúdo completo do seu acesso</p>
-              <h2>Tudo o que você vai receber</h2>
-              <p>
-                Confira em detalhes o guia principal de receitas e todos os bônus e organizadores
-                inclusos no Kit Completo.
-              </p>
+              <p className="eyebrow">Conteúdo completo do acesso</p>
+              <h2>Tudo o que você vai receber ao acessar o Cardápio Campeão de Pedidos</h2>
             </div>
+
             <div className="deliverable-main-card">
               <div className="deliverable-main-media">
                 <img
                   src={mainGuideMockup}
-                  alt="Mockup do Produto Principal +100 Receitas Ilustradas de Cones Trufados Recheados com livro digital, tablet e fichas ilustradas"
+                  alt="Mockup do produto principal Cardápio Campeão de Pedidos — +100 Sabores de Cones Trufados com catálogo, tablet e fichas de produção"
                   loading="lazy"
                   referrerPolicy="no-referrer"
                 />
@@ -706,15 +955,15 @@ function Pv2() {
               <div className="deliverable-main-info">
                 <span className="deliverable-tag">INCLUÍDO NOS DOIS PLANOS</span>
                 <h3>
-                  Produto Principal — +{conesOffer.recipeCount} Receitas Ilustradas de Cones
-                  Trufados Recheados
+                  CARDÁPIO CAMPEÃO DE PEDIDOS — +{conesOffer.recipeCount} SABORES DE CONES TRUFADOS
                 </h3>
                 <p className="deliverable-lead">
-                  Seu catálogo completo de receitas ilustradas para consultar no celular, tablet ou
-                  computador a qualquer momento.
+                  Um catálogo digital completo com mais de {conesOffer.recipeCount} combinações
+                  gourmet e fichas visuais de produção para ajudar você a montar seu próprio
+                  cardápio de cones trufados.
                 </p>
                 <ul className="deliverable-checklist">
-                  {mainProductItems.map((item) => (
+                  {mainDeliverables.map((item) => (
                     <li key={item}>
                       <Check />
                       <span>{item}</span>
@@ -726,18 +975,19 @@ function Pv2() {
 
             <div className="deliverables-bonus-head">
               <span className="deliverable-tag bonus-tag">
-                <Gift size={13} /> EXCLUSIVO DO KIT COMPLETO ({conesOffer.complete.bonusCount} BÔNUS
-                ESPECIAIS)
+                <Gift size={13} /> EXCLUSIVOS DO CARDÁPIO CAMPEÃO PRO (
+                {conesOffer.complete.bonusCount} BÔNUS ESPECIAIS)
               </span>
-              <h3>No Kit Completo você também recebe os 6 bônus:</h3>
+              <h3>E para ajudar você a ir além da produção, preparei 6 bônus especiais!</h3>
             </div>
+
             <div className="deliverables-grid">
-              {bonusCards.map(({ icon: Icon, image, badge, title, text }) => (
+              {bonusCards.map(({ icon: Icon, image, badge, title, text, benefits }) => (
                 <article className="deliverable-card" key={badge}>
                   <img
                     className="deliverable-mockup"
                     src={image}
-                    alt={`Mockup ilustrativo do ${badge}: ${title}`}
+                    alt={`Mockup do ${badge}: ${title}`}
                     loading="lazy"
                     referrerPolicy="no-referrer"
                   />
@@ -747,32 +997,45 @@ function Pv2() {
                     </span>
                     <span className="deliverable-badge">{badge}</span>
                   </div>
-                  <h4>{title}</h4>
+                  <h4>
+                    {badge} — {title}
+                  </h4>
                   <p>{text}</p>
+                  <ul className="bonus-benefits">
+                    {benefits.map((b) => (
+                      <li key={b}>
+                        <Check />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </article>
               ))}
             </div>
 
-            <div className="deliverables-extras-card">
+            <div className="deliverables-cta">
+              <Button variant="purchase" size="purchase" onClick={showPlans}>
+                QUERO O CARDÁPIO CAMPEÃO PRO
+                <ArrowRight />
+              </Button>
+            </div>
+
+            <div className="deliverables-extras-card deliverables-extras-spaced">
               <div className="deliverables-extras-media">
                 <img
                   src={extrasImg}
-                  alt="Mockup dos 4 materiais extras do Kit Completo: Lista de Compras, Ficha de Custos por Sabor, Checklist de Higiene e Controle de Produção e Estoque"
+                  alt="Mockup conjunto das 4 ferramentas extras: Lista de Compras Inteligente, Ficha de Custos por Sabor, Checklist de Higiene e Organização e Controle de Produção e Estoque"
                   loading="lazy"
                   referrerPolicy="no-referrer"
                 />
               </div>
               <div className="deliverables-extras-info">
                 <span className="deliverable-tag bonus-tag">
-                  <ListChecks size={13} /> EXTRAS DO KIT COMPLETO
+                  <ListChecks size={13} /> 4 FERRAMENTAS EXTRAS DO PLANO PRO
                 </span>
-                <h3>Materiais extras de produção, custos e higiene</h3>
-                <p>
-                  Além dos {conesOffer.complete.bonusCount} bônus especiais, o Kit Completo
-                  acompanha 4 ferramentas práticas prontas para apoiar sua rotina:
-                </p>
+                <h3>Você ainda recebe 4 ferramentas para organizar sua produção!</h3>
                 <ul className="extras-numbered-list">
-                  {extrasItems.map((extra) => (
+                  {extraTools.map((extra) => (
                     <li key={extra.code}>
                       <Check />
                       <div>
@@ -786,128 +1049,52 @@ function Pv2() {
                 </ul>
               </div>
             </div>
+          </div>
+        </section>
 
-            <div className="deliverables-cta">
-              <Button variant="purchase" size="purchase" onClick={showPlans}>
-                QUERO AS 100 RECEITAS DE CONES TRUFADOS
-                <ArrowRight />
-              </Button>
-              <p className="micro">
-                <Smartphone size={13} /> Veja a comparação entre Plano Básico (
-                {formatPrice(conesOffer.basic.price)}) e Kit Completo (
-                {formatPrice(conesOffer.complete.price)}) abaixo
+        {/* 18 — SEÇÃO DE QUEBRA DE OBJEÇÕES */}
+        <section className="objection-band">
+          <div className="container">
+            <div className="objection-card">
+              <p className="eyebrow">
+                <Compass size={14} /> Sem barreiras para começar
+              </p>
+              <h2>Você não precisa começar grande. Precisa começar com direção.</h2>
+              <p>
+                Muitas pessoas acreditam que precisam de uma confeitaria profissional, equipamentos
+                caros ou dezenas de cursos para começar a produzir doces gourmet.
+              </p>
+              <p>
+                Com o Cardápio Campeão de Pedidos, você poderá consultar os sabores disponíveis,
+                escolher suas primeiras opções e organizar uma produção compatível com sua
+                realidade.
+              </p>
+              <p>
+                Comece testando pequenas quantidades, conheça seus custos, aperfeiçoe a apresentação
+                dos produtos e aumente sua variedade conforme ganhar experiência. O material foi
+                pensado para ajudar você a desenvolver essa jornada de forma organizada.
               </p>
             </div>
           </div>
         </section>
 
-        <section className="section practice-section">
-          <div className="container">
-            <div className="section-heading">
-              <p className="eyebrow">Como funciona?</p>
-              <h2>Escolha. Prepare. Recheie. Encante!</h2>
-              <p>Começar a fazer cones trufados gourmet em casa é mais simples do que parece.</p>
-            </div>
-            <div className="practice-grid practice-grid-landscape">
-              <figure>
-                <img
-                  src={step01Img}
-                  alt="Celular exibindo catálogo Escolha seu sabor com opções ilustradas de cones trufados gourmet"
-                  loading="lazy"
-                  referrerPolicy="no-referrer"
-                />
-                <figcaption className="step-caption">
-                  <span className="step-number">01</span>
-                  <div>
-                    <h3>01. Escolha o sabor</h3>
-                    <p>
-                      Abra o guia no seu celular ou computador e selecione a receita de cone trufado
-                      que deseja preparar.
-                    </p>
-                  </div>
-                </figcaption>
-              </figure>
-              <figure>
-                <img
-                  src={step02Img}
-                  alt="Tablet exibindo passo a passo ao lado de casquinhas banhadas em chocolate, saco de confeitar com recheio cremoso e tigelas com ingredientes"
-                  loading="lazy"
-                  referrerPolicy="no-referrer"
-                />
-                <figcaption className="step-caption">
-                  <span className="step-number">02</span>
-                  <div>
-                    <h3>02. Siga o passo a passo</h3>
-                    <p>
-                      Separe os ingredientes, banhe a casquinha, adicione o recheio cremoso e faça a
-                      montagem com facilidade.
-                    </p>
-                  </div>
-                </figcaption>
-              </figure>
-              <figure>
-                <img
-                  src={step03Img}
-                  alt="Cones trufados gourmet embalados em saquinhos transparentes com laços de cetim e selos artesanais prontos para presentear ou vender"
-                  loading="lazy"
-                  referrerPolicy="no-referrer"
-                />
-                <figcaption className="step-caption">
-                  <span className="step-number">03</span>
-                  <div>
-                    <h3>03. Finalize e embale</h3>
-                    <p>
-                      Capriche na cobertura, embale com cuidado e tenha cones trufados deliciosos
-                      prontos para encantar ou vender.
-                    </p>
-                  </div>
-                </figcaption>
-              </figure>
-            </div>
-            <div className="practice-cta">
-              <Button variant="purchase" size="purchase" onClick={showPlans}>
-                QUERO AS 100 RECEITAS DE CONES TRUFADOS
-                <ArrowRight />
-              </Button>
-            </div>
-          </div>
-        </section>
-
-        <section className="pause-band">
-          <Heart />
-          <h2>Imagine sua cozinha cheia de cones trufados gourmet feitos por você!</h2>
-          <p>
-            Casquinhas crocantes, recheios supercremosos e combinações que despertam desejo à
-            primeira vista. Seja para surpreender sua família ou dar os primeiros passos vendendo
-            cones trufados em casa, sua cozinha pode ser o ponto de partida para uma nova
-            oportunidade de renda extra!
-          </p>
-          <Button variant="purchase" size="purchase" onClick={showPlans}>
-            QUERO APRENDER A FAZER CONES TRUFADOS GOURMET
-            <ArrowRight />
-          </Button>
-        </section>
-
+        {/* 19 — INSPIRAÇÕES DE PRODUÇÃO E VENDAS */}
         <section className="section social-proof-section">
           <div className="container">
             <div className="section-heading social-proof-heading">
-              <p className="eyebrow">Inspirações para suas próximas criações</p>
-              <h2>Compartilhe suas criações</h2>
-              <p>
-                Veja exemplos de como a variedade de sabores, a apresentação caprichada e a
-                organização encantam no dia a dia.
-              </p>
+              <p className="eyebrow">Inspirações de apresentação</p>
+              <h2>Imagine seus próprios cones trufados prontos para encantar clientes!</h2>
             </div>
             <div className="social-proof-visual social-proof-visual-full">
               <img
                 src={inspirationsCollageImg}
-                alt="Colagem ilustrativa com cones trufados gourmet embalados com fitas, caixas presenteáveis e fotos de apresentação para redes sociais"
+                alt="Galeria ilustrativa com cones gourmet embalados individualmente, kits de sabores, caixas presenteáveis, etiquetas personalizadas, encomendas em bancada, catálogo no celular e cones cortados"
                 loading="lazy"
                 referrerPolicy="no-referrer"
               />
             </div>
             <ul className="social-proof-bullets">
-              {inspirationBullets.map((item) => (
+              {inspirationHighlights.map((item) => (
                 <li key={item}>
                   <Check />
                   <span>{item}</span>
@@ -915,36 +1102,47 @@ function Pv2() {
               ))}
             </ul>
             <p className="example-note">
-              Imagens ilustrativas de apresentação. Resultados de vendas dependem de dedicação,
-              divulgação, custos e condições de cada região.
+              Fotografias utilizadas apenas como inspiração de apresentação e organização visual de
+              encomendas.
             </p>
           </div>
         </section>
 
+        {/* 20, 21, 22 — OFERTA, ANCORAGEM E PLANOS */}
         <section className="section offer-section" ref={plansRef} id="planos">
           <div className="container">
             <div className="section-heading">
-              <p className="eyebrow">Acesso imediato · Pagamento único</p>
-              <h2>Escolha seu plano</h2>
-              <p>Selecione a opção ideal para começar a preparar seus cones trufados hoje mesmo.</p>
+              <p className="eyebrow">ESCOLHA. PRODUZA. VENDA.</p>
+              <h2>
+                Quanto custaria desenvolver mais de {conesOffer.recipeCount} sabores por conta
+                própria?
+              </h2>
+              <p>
+                Pesquisar combinações, comprar ingredientes para testes, organizar quantidades,
+                desenvolver apresentações e montar um cardápio pode exigir tempo e dedicação. Com o
+                Cardápio Campeão de Pedidos, você terá um material organizado para consultar
+                diferentes sabores e suas respectivas orientações de produção sempre que precisar —
+                através de um pagamento único, sem mensalidades.
+              </p>
             </div>
+
             <div className="plans">
               <article className="plan">
-                <span className="plan-badge">PLANO 01 · GUIA BÁSICO</span>
-                <h3>Guia Básico</h3>
+                <span className="plan-badge">PLANO 01 · CARDÁPIO ESSENCIAL</span>
+                <h3>CARDÁPIO ESSENCIAL</h3>
                 <p className="plan-description">
-                  O catálogo completo com mais de {conesOffer.recipeCount} receitas ilustradas de
-                  cones trufados recheados para começar agora.
+                  Ideal para quem deseja começar a produzir cones trufados e montar suas primeiras
+                  opções de sabores.
                 </p>
                 <img
                   className="plan-image plan-image-portrait"
                   src={basicPlanImg}
-                  alt="Mockup do Plano 01 Guia Básico com o livro digital +100 Receitas Ilustradas de Cones Trufados Recheados e 4 fichas visuais"
+                  alt="Mockup do Plano 01 Cardápio Essencial com +100 sabores de cones trufados, fichas visuais e modelo básico de cardápio"
                   loading="lazy"
                   referrerPolicy="no-referrer"
                 />
                 <ul className="includes">
-                  {basicPlanItems.map((t) => (
+                  {essentialPlanItems.map((t) => (
                     <li key={t}>
                       <Check />
                       <span>{t}</span>
@@ -952,16 +1150,16 @@ function Pv2() {
                   ))}
                 </ul>
                 <p className="plan-description">
-                  Este plano não inclui os {conesOffer.complete.bonusCount} bônus especiais nem os 4
-                  materiais extras do Kit Completo.
+                  Este plano não inclui os {conesOffer.complete.bonusCount} bônus especiais e as 4
+                  ferramentas extras do Cardápio Campeão PRO.
                 </p>
                 <div className="price-area">
-                  <p className="anchor">Acesso ao guia digital principal</p>
+                  <p className="anchor">Pagamento único</p>
                   <p className="price">{formatPrice(conesOffer.basic.price)}</p>
-                  <p className="price-sub">Pagamento único · Reais brasileiros (BRL)</p>
+                  <p className="price-sub">Acesso imediato · Material digital</p>
                   <Button variant="purchase" size="purchase" asChild>
                     <a href={conesOffer.checkout.basic}>
-                      QUERO O PLANO BÁSICO
+                      QUERO O CARDÁPIO ESSENCIAL
                       <ArrowRight />
                     </a>
                   </Button>
@@ -970,64 +1168,40 @@ function Pv2() {
 
               <article className="plan complete">
                 <div className="plan-badges-row">
-                  <span className="plan-badge">
-                    PLANO 02 · KIT COMPLETO · {conesOffer.complete.bonusCount} BÔNUS
-                  </span>
-                  <span className="plan-highlight-tag">MELHOR CUSTO-BENEFÍCIO</span>
+                  <span className="plan-badge">PLANO 02 · CARDÁPIO CAMPEÃO PRO</span>
+                  <span className="plan-highlight-tag">MAIS COMPLETO · MELHOR CUSTO-BENEFÍCIO</span>
                 </div>
-                <h3>Kit Completo</h3>
+                <h3>CARDÁPIO CAMPEÃO PRO</h3>
                 <p className="plan-description">
-                  Todo o guia principal com mais de {conesOffer.recipeCount} receitas, além dos{" "}
-                  {conesOffer.complete.bonusCount} bônus especiais e os 4 materiais extras de
-                  produção, custos e clientes.
+                  Para quem deseja não apenas produzir cones trufados gourmet, mas também organizar
+                  seus custos, apresentação, cardápio e divulgação.
                 </p>
                 <img
                   className="plan-image plan-image-portrait"
                   src={completePlanImg}
-                  alt="Mockup do Plano 02 Kit Completo com o guia de +100 receitas de cones trufados, os 6 bônus especiais e materiais de apoio"
+                  alt="Mockup do Plano 02 Cardápio Campeão PRO com +100 sabores gourmet, 6 bônus especiais e 4 ferramentas extras"
                   loading="lazy"
                   referrerPolicy="no-referrer"
                 />
                 <ul className="includes">
-                  <li>
-                    <Check />
-                    <strong>
-                      Todo o conteúdo do Guia Básico (+{conesOffer.recipeCount} receitas ilustradas)
-                    </strong>
-                  </li>
-                </ul>
-                <p className="bonus-title">
-                  Além disso, inclui os {conesOffer.complete.bonusCount} bônus especiais:
-                </p>
-                <ul className="includes">
-                  {completeBonusNames.map((t, i) => (
-                    <li key={t}>
+                  {proPlanItems.map((item, idx) => (
+                    <li key={item}>
                       <Check />
-                      <span>
-                        <strong>{String(i + 1).padStart(2, "0")}.</strong> {t}
-                      </span>
+                      <span>{idx === 0 ? <strong>{item}</strong> : item}</span>
                     </li>
                   ))}
-                  <li>
-                    <Check />
-                    <span>
-                      <strong>4 Materiais Extras:</strong> Lista de compras, ficha de custos por
-                      sabor, checklist de higiene e controle de produção e estoque
-                    </span>
-                  </li>
                 </ul>
                 <div className="price-area">
                   <p className="plan-upgrade-note">
-                    Por apenas R$10,00 a mais, garanta todos os materiais complementares!
+                    Por apenas R$10,00 a mais, você recebe todos os {conesOffer.complete.bonusCount}{" "}
+                    bônus especiais e as 4 ferramentas extras!
                   </p>
-                  <p className="anchor">
-                    Guia principal + {conesOffer.complete.bonusCount} bônus + 4 extras
-                  </p>
+                  <p className="anchor">Pagamento único</p>
                   <p className="price">{formatPrice(conesOffer.complete.price)}</p>
-                  <p className="price-sub">Pagamento único · Reais brasileiros (BRL)</p>
+                  <p className="price-sub">Acesso imediato • Pagamento único • Material digital.</p>
                   <Button variant="purchase" size="purchase" asChild>
                     <a href={conesOffer.checkout.complete}>
-                      QUERO O KIT COMPLETO
+                      QUERO O CARDÁPIO CAMPEÃO PRO
                       <ArrowRight />
                     </a>
                   </Button>
@@ -1035,26 +1209,30 @@ function Pv2() {
               </article>
             </div>
             <p className="micro">
-              <BookOpen size={13} /> Material 100% digital. Imagens ilustrativas de apresentação.
+              <BookOpen size={13} /> Material 100% digital. Valores em reais brasileiros (BRL).
             </p>
           </div>
         </section>
 
+        {/* 23 — COMO VOCÊ RECEBERÁ O MATERIAL */}
         <section className="section container">
           <div className="assurance">
             <div className="assurance-icon">
-              <ShieldCheck aria-label="Compra com informações claras" />
+              <ShieldCheck aria-label="Entrega digital após confirmação" />
             </div>
-            <h2>Uma compra com informações claras</h2>
+            <h2>
+              Comece a acessar seu Cardápio Campeão de Pedidos após a confirmação do pagamento
+            </h2>
             <p>
-              Você recebe um guia 100% digital para acessar quando quiser no celular, tablet ou
-              computador, sem envios físicos nem cobranças recorrentes. Antes de concluir seu
-              pedido, o conteúdo exato do plano escolhido, o valor em reais brasileiros (BRL) e as
-              condições de entrega ficam totalmente claros para sua decisão.
+              Todo o material é 100% digital e poderá ser acessado pelo celular, tablet ou
+              computador. Após a confirmação da compra, você receberá as instruções de acesso
+              conforme o sistema de entrega da plataforma. Não haverá envio de produtos físicos. O
+              pagamento é único, sem cobranças recorrentes.
             </p>
           </div>
         </section>
 
+        {/* 24 — PERGUNTAS FREQUENTES */}
         <section className="section faq-section container">
           <div className="section-heading">
             <p className="eyebrow">PERGUNTAS FREQUENTES</p>
@@ -1070,36 +1248,90 @@ function Pv2() {
               </AccordionItem>
             ))}
           </Accordion>
-          <div className="closing">
-            <h3>SEU PRIMEIRO CONE TRUFADO GOURMET PODE COMEÇAR HOJE!</h3>
-            <Button variant="purchase" size="purchase" onClick={showPlans}>
-              QUERO AS 100 RECEITAS DE CONES TRUFADOS
-              <ArrowRight />
-            </Button>
-          </div>
+        </section>
+
+        {/* 25 — CTA FINAL */}
+        <section className="pause-band">
+          <Heart />
+          <h2>Seu próximo cardápio de sucesso pode começar na sua própria cozinha!</h2>
+          <p>
+            Você não precisa criar todos os sabores do zero. Com o Cardápio Campeão de Pedidos — +
+            {conesOffer.recipeCount} Sabores de Cones Trufados, você terá mais de{" "}
+            {conesOffer.recipeCount} possibilidades gourmet para escolher, produzir e apresentar aos
+            seus clientes. Comece com os sabores que mais combinam com sua realidade, organize sua
+            produção e dê o primeiro passo para destacar sua loja de doces artesanais.
+          </p>
+          <p className="closing-highlight">
+            +{conesOffer.recipeCount} SABORES · ESCOLHA. PRODUZA. VENDA.
+          </p>
+          <Button variant="purchase" size="purchase" onClick={showPlans}>
+            QUERO TURBINAR O CARDÁPIO DA MINHA LOJA
+            <ArrowRight />
+          </Button>
+          <p className="micro">
+            Acesso imediato a partir de {formatPrice(conesOffer.basic.price)}. • Pagamento único.
+          </p>
         </section>
       </main>
 
+      {/* 26 — RODAPÉ */}
       <footer>
         <div className="container footer-inner">
           <Brand />
-          <p>
-            © 2026 — +100 Receitas Ilustradas de Cones Trufados Recheados.
-            <br />
-            Conteúdo educativo de culinária e produção artesanal. Resultados de vendas variam
-            conforme dedicação, execução, custos e mercado local. Não existe garantia de faturamento
-            ou lucro.
-          </p>
+          <div>
+            <div className="footer-legal-links">
+              <button type="button" onClick={() => setLegalModal("termos")}>
+                Termos de uso
+              </button>
+              <button type="button" onClick={() => setLegalModal("privacidade")}>
+                Política de privacidade
+              </button>
+              <button type="button" onClick={() => setLegalModal("reembolso")}>
+                Política de reembolso
+              </button>
+              <button type="button" onClick={() => setLegalModal("suporte")}>
+                Contato e suporte
+              </button>
+            </div>
+            <p>
+              © 2026 — Cardápio Campeão de Pedidos — +{conesOffer.recipeCount} Sabores de Cones
+              Trufados.
+              <br />
+              Este é um material educacional de produção artesanal e organização comercial. Os
+              resultados de vendas e renda variam conforme dedicação, custos, qualidade dos
+              produtos, divulgação e condições do mercado. Não existe garantia de faturamento ou
+              lucro.
+            </p>
+          </div>
         </div>
       </footer>
 
+      {legalModal && (
+        <div
+          className="legal-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="legal-modal-title"
+          onClick={() => setLegalModal(null)}
+        >
+          <div className="legal-modal" onClick={(e) => e.stopPropagation()}>
+            <h3 id="legal-modal-title">{legalCopy[legalModal].title}</h3>
+            <p>{legalCopy[legalModal].body}</p>
+            <button type="button" className="legal-modal-close" onClick={() => setLegalModal(null)}>
+              Fechar
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* 28 — BOTÃO FIXO MOBILE / STICKY */}
       <div className={`sticky-offer ${sticky ? "visible" : ""}`} inert={!sticky}>
         <div className="sticky-inner">
           <div className="sticky-price">
-            Plano básico<strong>{formatPrice(conesOffer.basic.price)}</strong>
+            Cardápio Essencial<strong>{formatPrice(conesOffer.basic.price)}</strong>
           </div>
           <Button variant="purchase" size="purchase" onClick={showPlans}>
-            VER OS PLANOS
+            QUERO MEU CARDÁPIO — A PARTIR DE {formatPrice(conesOffer.basic.price)}
             <ArrowRight />
           </Button>
         </div>
