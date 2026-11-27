@@ -23,8 +23,8 @@ export const conesOffer = {
   basic: { price: 19.9, bonusCount: 0 },
   complete: { price: 29.9, bonusCount: 6 },
   checkout: {
-    basic: "https://app.zuptos.com.br/checkout/32a5e18b1b1fa1be",
-    complete: "https://app.zuptos.com.br/checkout/3b9cfd8e67fd8249",
+    basic: "https://app.zuptos.com.br/checkout/cc53794e401e309a",
+    complete: "https://app.zuptos.com.br/checkout/ab8b46c3ec7765ca",
   },
 } as const;
 

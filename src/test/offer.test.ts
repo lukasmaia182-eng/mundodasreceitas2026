@@ -51,9 +51,9 @@ describe("PV2 Cones Trufados Recheados offer", () => {
     expect(conesOffer.complete.bonusCount).toBe(6);
   });
   it("points basic and complete plans to the confirmed checkout URLs", () => {
-    expect(conesOffer.checkout.basic).toBe("https://app.zuptos.com.br/checkout/32a5e18b1b1fa1be");
+    expect(conesOffer.checkout.basic).toBe("https://app.zuptos.com.br/checkout/cc53794e401e309a");
     expect(conesOffer.checkout.complete).toBe(
-      "https://app.zuptos.com.br/checkout/3b9cfd8e67fd8249",
+      "https://app.zuptos.com.br/checkout/ab8b46c3ec7765ca",
     );
   });
 });
