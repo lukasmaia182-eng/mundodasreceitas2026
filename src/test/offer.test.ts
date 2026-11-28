@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { conesOffer, offer, picolesOffer } from "@/lib/offer";
+import { conesOffer, offer, picolesOffer, pizzaboxOffer } from "@/lib/offer";
 
 describe("Confirmed offer", () => {
   it("prices the basic plan at 10 Brazilian reais", () => {
@@ -54,6 +54,27 @@ describe("PV2 Cones Trufados Recheados offer", () => {
     expect(conesOffer.checkout.basic).toBe("https://app.zuptos.com.br/checkout/cc53794e401e309a");
     expect(conesOffer.checkout.complete).toBe(
       "https://app.zuptos.com.br/checkout/ab8b46c3ec7765ca",
+    );
+  });
+});
+
+describe("PV3 PizzaBox Gourmet offer", () => {
+  it("prices the basic plan at 19.90 and complete plan at 29.90 BRL", () => {
+    expect(pizzaboxOffer.currency).toBe("BRL");
+    expect(pizzaboxOffer.basic.price).toBe(19.9);
+    expect(pizzaboxOffer.complete.price).toBe(29.9);
+  });
+  it("includes over 100 recipes and 6 bonuses only in the complete plan", () => {
+    expect(pizzaboxOffer.recipeCount).toBe(100);
+    expect(pizzaboxOffer.basic.bonusCount).toBe(0);
+    expect(pizzaboxOffer.complete.bonusCount).toBe(6);
+  });
+  it("points basic and complete plans to the confirmed checkout URLs", () => {
+    expect(pizzaboxOffer.checkout.basic).toBe(
+      "https://app.zuptos.com.br/checkout/bc0f726e120753cf",
+    );
+    expect(pizzaboxOffer.checkout.complete).toBe(
+      "https://app.zuptos.com.br/checkout/7b49d055568163cd",
     );
   });
 });

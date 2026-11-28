@@ -28,4 +28,15 @@ export const conesOffer = {
   },
 } as const;
 
+export const pizzaboxOffer = {
+  currency: "BRL",
+  recipeCount: 100,
+  basic: { price: 19.9, bonusCount: 0 },
+  complete: { price: 29.9, bonusCount: 6 },
+  checkout: {
+    basic: "https://app.zuptos.com.br/checkout/bc0f726e120753cf",
+    complete: "https://app.zuptos.com.br/checkout/7b49d055568163cd",
+  },
+} as const;
+
 export const formatPrice = (value: number) => `R$${value.toFixed(2).replace(".", ",")}`;

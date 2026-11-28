@@ -32,7 +32,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { conesOffer, formatPrice } from "@/lib/offer";
+import { pizzaboxOffer, formatPrice } from "@/lib/offer";
 import heroMockupImg from "@/assets/images/pizzabox_gift_hero_mockup_v2.jpg";
 import kinderPizzaImg from "@/assets/images/pizzabox_gift_kinder.jpg";
 import ferreroPizzaImg from "@/assets/images/pizzabox_gift_ferrero.jpg";
@@ -734,8 +734,8 @@ function Pv3() {
             <span className="hl-gold">Seu Novo Campeão de Pedidos</span>
           </h1>
           <p className="hero-subheadline">
-            +{conesOffer.recipeCount} SABORES DE PIZZAS DOCES GOURMET PARA TRANSFORMAR SEU DELIVERY
-            EM UMA VITRINE DE DESEJOS!
+            +{pizzaboxOffer.recipeCount} SABORES DE PIZZAS DOCES GOURMET PARA TRANSFORMAR SEU
+            DELIVERY EM UMA VITRINE DE DESEJOS!
           </p>
           <p className="hero-lead-highlight">
             Enquanto outras pizzarias disputam clientes pelo menor preço, destaque a sua com um
@@ -743,15 +743,15 @@ function Pv3() {
           </p>
           <div className="hero-image">
             <img
-              src={heroMockupImg}
-              alt="Mockup do PizzaBox Gourmet com catálogo impresso, tablet e smartphone ao lado de pizzas doces gourmet em caixas de presente com visor transparente"
+              src="/assets/aistudio/Pizzabox_Gourmet__Receitas_para_Vender_dbbab848.png"
+              alt="Caixa presenteável PizzaBox Gourmet com catálogo de +100 receitas de pizzas doces, fichas de sabores, dicas de vendas e pizzas gourmet de morango, Oreo, avelã e brigadeiro"
               fetchPriority="high"
               referrerPolicy="no-referrer"
             />
           </div>
           <div className="hero-copy-stack">
             <p>
-              Descubra mais de {conesOffer.recipeCount} sabores de pizzas doces gourmet com
+              Descubra mais de {pizzaboxOffer.recipeCount} sabores de pizzas doces gourmet com
               combinações irresistíveis, chocolates famosos, cremes supercremosos e finalizações que
               valorizam cada pedido.
             </p>
@@ -773,12 +773,12 @@ function Pv3() {
             ))}
           </div>
           <Button variant="purchase" size="purchase" onClick={showPlans}>
-            QUERO TURBINAR O CARDÁPIO DA MINHA PIZZARIA
+            QUERO COMEÇAR MEU PIZZABOX HOJE
             <ArrowRight />
           </Button>
           <p className="micro">
             <Smartphone size={13} /> Acesso imediato a partir de{" "}
-            {formatPrice(conesOffer.basic.price)}. · Pagamento único • Material digital • Acesse
+            {formatPrice(pizzaboxOffer.basic.price)}. · Pagamento único • Material digital • Acesse
             pelo celular.
           </p>
         </section>
@@ -811,9 +811,9 @@ function Pv3() {
                 </strong>
               </p>
               <p>
-                Em vez de começar do zero, você terá mais de {conesOffer.recipeCount} possibilidades
-                de sabores organizadas em fichas visuais de produção, para escolher os produtos que
-                deseja preparar e montar seu próprio cardápio comercial.
+                Em vez de começar do zero, você terá mais de {pizzaboxOffer.recipeCount}{" "}
+                possibilidades de sabores organizadas em fichas visuais de produção, para escolher
+                os produtos que deseja preparar e montar seu próprio cardápio comercial.
               </p>
               <p>
                 Você escolhe os sabores, segue as orientações e começa a construir sua própria
@@ -828,7 +828,7 @@ function Pv3() {
           <div className="section-heading container">
             <p className="eyebrow">VITRINE COMERCIAL DO SEU CARDÁPIO</p>
             <h2>
-              Mais de {conesOffer.recipeCount} sabores para transformar suas pizzas doces em
+              Mais de {pizzaboxOffer.recipeCount} sabores para transformar suas pizzas doces em
               verdadeiras tentações!
             </h2>
             <p>
@@ -892,8 +892,8 @@ function Pv3() {
 
           <div className="carousel-summary">
             <strong>
-              E esses são apenas 10 dos mais de {conesOffer.recipeCount} sabores que você encontrará
-              no PizzaBox Gourmet!
+              E esses são apenas 10 dos mais de {pizzaboxOffer.recipeCount} sabores que você
+              encontrará no PizzaBox Gourmet!
             </strong>
             <p>
               Você ainda poderá explorar combinações clássicas, frutas, brigadeiros, chocolates
@@ -906,7 +906,7 @@ function Pv3() {
           </div>
           <div className="fichas-cta">
             <Button variant="purchase" size="purchase" onClick={showPlans}>
-              QUERO ACESSAR OS +{conesOffer.recipeCount} SABORES
+              QUERO ACESSAR OS +{pizzaboxOffer.recipeCount} SABORES
               <ArrowRight />
             </Button>
           </div>
@@ -1121,8 +1121,8 @@ function Pv3() {
                 <span className="deliverable-tag">INCLUÍDO NOS DOIS PLANOS</span>
                 <h3>PIZZABOX GOURMET — Seu Novo Campeão de Pedidos</h3>
                 <p className="deliverable-lead">
-                  Um catálogo digital completo com mais de {conesOffer.recipeCount} combinações de
-                  pizzas doces gourmet e fichas visuais de produção para ajudar você a montar seu
+                  Um catálogo digital completo com mais de {pizzaboxOffer.recipeCount} combinações
+                  de pizzas doces gourmet e fichas visuais de produção para ajudar você a montar seu
                   próprio cardápio comercial.
                 </p>
                 <ul className="deliverable-checklist">
@@ -1139,7 +1139,7 @@ function Pv3() {
             <div className="deliverables-bonus-head">
               <span className="deliverable-tag bonus-tag">
                 <Gift size={13} /> EXCLUSIVOS DO PIZZABOX GOURMET PRO (
-                {conesOffer.complete.bonusCount} BÔNUS ESPECIAIS)
+                {pizzaboxOffer.complete.bonusCount} BÔNUS ESPECIAIS)
               </span>
               <h3>
                 E para ajudar você a ir além da produção, preparei 6 bônus especiais para organizar,
@@ -1286,8 +1286,8 @@ function Pv3() {
             <div className="section-heading">
               <p className="eyebrow">ESCOLHA SEU ACESSO</p>
               <h2>
-                Quanto custaria desenvolver mais de {conesOffer.recipeCount} sabores de pizzas doces
-                por conta própria?
+                Quanto custaria desenvolver mais de {pizzaboxOffer.recipeCount} sabores de pizzas
+                doces por conta própria?
               </h2>
               <p>
                 Pesquisar combinações, comprar chocolates para testes, desenvolver massas, organizar
@@ -1323,15 +1323,15 @@ function Pv3() {
                   ))}
                 </ul>
                 <p className="plan-description">
-                  Este plano não inclui os {conesOffer.complete.bonusCount} bônus especiais e as 4
-                  ferramentas extras do PizzaBox Gourmet PRO.
+                  Este plano não inclui os {pizzaboxOffer.complete.bonusCount} bônus especiais e as
+                  4 ferramentas extras do PizzaBox Gourmet PRO.
                 </p>
                 <div className="price-area">
                   <p className="anchor">Pagamento único</p>
-                  <p className="price">{formatPrice(conesOffer.basic.price)}</p>
+                  <p className="price">{formatPrice(pizzaboxOffer.basic.price)}</p>
                   <p className="price-sub">Acesso imediato • Material digital</p>
                   <Button variant="purchase" size="purchase" asChild>
-                    <a href={conesOffer.checkout.basic}>
+                    <a href={pizzaboxOffer.checkout.basic}>
                       QUERO O PIZZABOX ESSENCIAL
                       <ArrowRight />
                     </a>
@@ -1385,14 +1385,14 @@ function Pv3() {
                 </ul>
                 <div className="price-area">
                   <p className="plan-upgrade-note">
-                    Por apenas R$10,00 a mais, você recebe todos os {conesOffer.complete.bonusCount}{" "}
-                    bônus especiais e as 4 ferramentas extras!
+                    Por apenas R$10,00 a mais, você recebe todos os{" "}
+                    {pizzaboxOffer.complete.bonusCount} bônus especiais e as 4 ferramentas extras!
                   </p>
                   <p className="anchor">Pagamento único</p>
-                  <p className="price">{formatPrice(conesOffer.complete.price)}</p>
+                  <p className="price">{formatPrice(pizzaboxOffer.complete.price)}</p>
                   <p className="price-sub">Acesso imediato • Pagamento único • Material digital</p>
                   <Button variant="purchase" size="purchase" asChild>
-                    <a href={conesOffer.checkout.complete}>
+                    <a href={pizzaboxOffer.checkout.complete}>
                       QUERO O PIZZABOX GOURMET PRO
                       <ArrowRight />
                     </a>
@@ -1450,13 +1450,13 @@ function Pv3() {
           <p>
             Você não precisa continuar oferecendo apenas os mesmos sabores de sempre. Com o{" "}
             <strong>PizzaBox Gourmet — Seu Novo Campeão de Pedidos</strong>, você terá mais de{" "}
-            {conesOffer.recipeCount} possibilidades de pizzas doces gourmet para escolher, produzir
-            e apresentar aos seus clientes. Transforme chocolates famosos em combinações
+            {pizzaboxOffer.recipeCount} possibilidades de pizzas doces gourmet para escolher,
+            produzir e apresentar aos seus clientes. Transforme chocolates famosos em combinações
             irresistíveis, crie novas opções de sobremesas, monte combos diferenciados e dê o
             próximo passo para destacar seu delivery.
           </p>
           <div className="closing-badges">
-            <span>+{conesOffer.recipeCount} SABORES GOURMET</span>
+            <span>+{pizzaboxOffer.recipeCount} SABORES GOURMET</span>
             <span>CHOCOLATES FAMOSOS</span>
             <span>FICHAS VISUAIS DE PRODUÇÃO</span>
           </div>
@@ -1466,8 +1466,8 @@ function Pv3() {
             <ArrowRight />
           </Button>
           <p className="micro">
-            Acesso imediato a partir de {formatPrice(conesOffer.basic.price)}. • Pagamento único •
-            Material 100% digital.
+            Acesso imediato a partir de {formatPrice(pizzaboxOffer.basic.price)}. • Pagamento único
+            • Material 100% digital.
           </p>
         </section>
       </main>
@@ -1559,10 +1559,10 @@ function Pv3() {
       <div className={`sticky-offer ${sticky ? "visible" : ""}`} inert={!sticky}>
         <div className="sticky-inner">
           <div className="sticky-price">
-            PizzaBox Essencial<strong>{formatPrice(conesOffer.basic.price)}</strong>
+            PizzaBox Essencial<strong>{formatPrice(pizzaboxOffer.basic.price)}</strong>
           </div>
           <Button variant="purchase" size="purchase" onClick={showPlans}>
-            QUERO O PIZZABOX — A PARTIR DE {formatPrice(conesOffer.basic.price)}
+            QUERO O PIZZABOX — A PARTIR DE {formatPrice(pizzaboxOffer.basic.price)}
             <ArrowRight />
           </Button>
         </div>
