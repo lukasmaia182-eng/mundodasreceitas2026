@@ -749,6 +749,17 @@ function Pv3() {
               referrerPolicy="no-referrer"
             />
           </div>
+          <div className="hero-cta-below">
+            <Button variant="purchase" size="purchase" onClick={showPlans}>
+              QUERO COMEÇAR MEU PIZZABOX HOJE
+              <ArrowRight />
+            </Button>
+            <p className="micro">
+              <Smartphone size={13} /> Acesso imediato a partir de{" "}
+              {formatPrice(pizzaboxOffer.basic.price)}. · Pagamento único • Material digital •
+              Acesse pelo celular.
+            </p>
+          </div>
           <div className="hero-copy-stack">
             <p>
               Descubra mais de {pizzaboxOffer.recipeCount} sabores de pizzas doces gourmet com
@@ -772,15 +783,6 @@ function Pv3() {
               </span>
             ))}
           </div>
-          <Button variant="purchase" size="purchase" onClick={showPlans}>
-            QUERO COMEÇAR MEU PIZZABOX HOJE
-            <ArrowRight />
-          </Button>
-          <p className="micro">
-            <Smartphone size={13} /> Acesso imediato a partir de{" "}
-            {formatPrice(pizzaboxOffer.basic.price)}. · Pagamento único • Material digital • Acesse
-            pelo celular.
-          </p>
         </section>
 
         {/* 02 — IDENTIFICAÇÃO COM A DOR */}
