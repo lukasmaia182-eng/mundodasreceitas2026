@@ -37,6 +37,9 @@ import heroMockupImg from "@/assets/images/pizzabox_gift_hero_mockup_v2.jpg";
 import kinderPizzaImg from "@/assets/images/pizzabox_gift_kinder.jpg";
 import ferreroPizzaImg from "@/assets/images/pizzabox_gift_ferrero.jpg";
 import nutellaOreoPizzaImg from "@/assets/images/pizzabox_gift_nutella_oreo.jpg";
+import colorfulKinderImg from "@/assets/images/pizzabox-kinder-pink.webp.asset.json";
+import colorfulFerreroImg from "@/assets/images/pizzabox-ferrero-yellow.webp.asset.json";
+import colorfulMmsImg from "@/assets/images/pizzabox-mms-turquoise.webp.asset.json";
 import kitchenOrdersImg from "@/assets/images/pizzabox_kitchen_no_oven_1795820095161.jpg";
 import proKitMockupImg from "@/assets/images/pizzabox_kit_pro_1795817359685.jpg";
 import fichaKinderMockupImg from "@/assets/images/pizzabox_ficha_kinder_mockup_1795821246030.jpg";
@@ -103,22 +106,25 @@ const heroBenefits = [
 
 const featuredPhotoFlavors = [
   {
-    image: kinderPizzaImg,
+    image: colorfulKinderImg.url,
+    alt: "Pizza doce de Kinder Bueno com confeitos coloridos em caixa rosa de presente com tampa transparente",
     title: "01. Kinder Bueno Gourmet",
     detail:
-      "Creme de chocolate branco e avelã, finalizado com pedaços crocantes de Kinder Bueno e fios de chocolate.",
+      "Creme de chocolate branco e avelã, pedaços crocantes de Kinder Bueno, fios de chocolate e confeitos coloridos.",
   },
   {
-    image: ferreroPizzaImg,
+    image: colorfulFerreroImg.url,
+    alt: "Pizza doce de Ferrero Rocher com confeitos coloridos em caixa amarela de presente com visor transparente",
     title: "02. Ferrero Rocher Gourmet",
     detail:
-      "Creme de avelã, chocolate ao leite, avelãs trituradas e bombons Ferrero Rocher para uma apresentação sofisticada.",
+      "Creme de avelã, chocolate ao leite, avelãs trituradas, bombons Ferrero Rocher e confeitos para uma apresentação colorida.",
   },
   {
-    image: nutellaOreoPizzaImg,
-    title: "03. Oreo Supreme & 04. Nutella com Morango",
+    image: colorfulMmsImg.url,
+    alt: "Pizza doce de chocolate coberta de M&M’s e granulado colorido em caixa turquesa de presente com tampa transparente",
+    title: "03. M&M’s Explosion",
     detail:
-      "Dupla campeã de pedidos: chocolate branco cremoso com Oreo e creme de avelã combinado com morangos frescos.",
+      "Brigadeiro cremoso, pedaços de chocolate, confeitos M&M’s e granulado colorido para uma pizza cheia de cor.",
   },
 ];
 
@@ -835,8 +841,9 @@ function Pv3() {
             {featuredPhotoFlavors.map((item) => (
               <figure className="pizzabox-photo-card" key={item.title}>
                 <img
+                  className="aspect-square!"
                   src={item.image}
-                  alt={item.title}
+                  alt={item.alt}
                   loading="lazy"
                   referrerPolicy="no-referrer"
                 />

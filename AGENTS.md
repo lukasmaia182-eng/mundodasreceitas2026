@@ -33,3 +33,4 @@ use the editor.
 - Keep offer amounts, recipe count and bonus eligibility in the shared offer module with concrete tests, so plan details stay consistent.
 - Keep this requested eight-section sales experience on the index route; purchase links remain unset until supplied instead of simulating payment.
 - Define the editorial visual system in the global stylesheet and use the purchase Button variant for sales actions, so presentation remains consistent.
+- Keep pv3 showcase image assets separate from other product previews and reference new CDN media through asset pointers, so section-specific visual changes do not affect other sections.
